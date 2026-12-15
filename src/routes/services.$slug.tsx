@@ -91,8 +91,8 @@ function ServicePage() {
             <CTALink to="/contact" search={{ service: s.slug }} variant="hero" arrow>
               Request a quote
             </CTALink>
-            <CTALink to="/pricing" variant="glass" arrow>
-              See pricing
+            <CTALink to="/engagement" variant="glass" arrow>
+              How we work
             </CTALink>
           </>
         }

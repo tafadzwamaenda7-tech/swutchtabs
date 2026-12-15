@@ -46,8 +46,8 @@ function Services() {
             <CTALink to="/contact" variant="hero" arrow>
               Request a Quote
             </CTALink>
-            <CTALink to="/pricing" variant="glass" arrow>
-              See Packages
+            <CTALink to="/engagement" variant="glass" arrow>
+              How we work
             </CTALink>
           </>
         }

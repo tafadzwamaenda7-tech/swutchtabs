@@ -45,10 +45,10 @@ export function CtaBand() {
         <div className="mt-7 grid gap-10 lg:grid-cols-12 lg:items-end">
           <Reveal className="lg:col-span-7">
             <h2 className="font-display text-[clamp(2.25rem,5vw,4.25rem)] font-semibold leading-[1.02] tracking-[-0.035em] text-white">
-              Start your next build with a fixed scope.
+              Start with a clear, practical plan.
             </h2>
             <p className="mt-5 max-w-xl text-[1.0625rem] leading-relaxed text-white/75">
-              One focused conversation is all it takes. We&apos;ll scope your project, share a transparent timeline, and give you a fixed price.
+              Tell us the outcome you need. We will map the scope, define the milestones and recommend the right approach.
             </p>
           </Reveal>
           <Reveal delay={100} className="lg:col-span-5 lg:flex lg:flex-col lg:items-end">
@@ -57,7 +57,7 @@ export function CtaBand() {
                 to="/contact"
                 className="btn-hero-light"
               >
-                Get a Free Quote <ArrowUpRight className="size-4" aria-hidden />
+                Customize your project <ArrowUpRight className="size-4" aria-hidden />
               </Link>
               <a
                 href={`https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(`Hi ${SITE.name}, I'd like to discuss a project.`)}`}
@@ -81,8 +81,7 @@ export function CtaBand() {
 
 const EXPLORE = [
   ["Our Work", "/work"],
-  ["Process", "/process"],
-  ["Pricing", "/pricing"],
+  ["How we work", "/engagement"],
   ["Insights", "/insights"],
 ] as const;
 

@@ -259,7 +259,7 @@ function TwoSides() {
               </p>
             </div>
             <div className="mt-8 pt-6 border-t border-white/12">
-              <ArrowLink to="/pricing" tone="light">See monthly care plans</ArrowLink>
+              <ArrowLink to="/engagement" tone="light">See how support continues</ArrowLink>
             </div>
           </Reveal>
         </div>
@@ -329,8 +329,8 @@ function ProcessSection() {
             </h2>
           </Reveal>
           <Reveal delay={60}>
-            <CTALink to="/process" variant="outline" arrow>
-              See full process
+            <CTALink to="/engagement" variant="outline" arrow>
+              See how we work
             </CTALink>
           </Reveal>
         </div>

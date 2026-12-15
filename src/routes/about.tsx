@@ -23,12 +23,6 @@ const VALUES = [
   { title: "Real Partnership", desc: "We don't disappear after launch. Support, training, and honest advice when you need it." },
 ];
 
-const TEAM = [
-  { name: "Tasaranago", initials: "TA", color: "#04070f", textColor: "#fcfcfc" },
-  { name: "Rufaro", initials: "RU", color: "#e3e5e8", textColor: "#04070f" },
-  { name: "Tanaka", initials: "TN", color: "#535861", textColor: "#fcfcfc" },
-];
-
 function About() {
   return (
     <>
@@ -70,26 +64,6 @@ function About() {
               </Stagger>
             </div>
           </div>
-        </Container>
-      </Section>
-
-      <Section className="bg-surface py-20 md:py-28 border-y border-border">
-        <Container>
-          <Reveal>
-            <p className="font-mono text-[11px] tracking-[0.2em] text-muted-foreground uppercase">The team</p>
-            <h2 className="mt-5 font-display text-[clamp(2rem,4vw,3.5rem)] leading-[0.95] tracking-[-0.04em]">Small team. Senior hands.</h2>
-          </Reveal>
-          <Stagger className="mt-12 grid gap-8 sm:grid-cols-3">
-            {TEAM.map((t) => (
-              <div key={t.name} className="border border-border bg-background p-8">
-                <div className="grid size-16 place-items-center rounded-full font-display text-lg font-semibold" style={{ backgroundColor: t.color, color: t.textColor }}>
-                  {t.initials}
-                </div>
-                <p className="mt-6 font-display text-[1.5rem] tracking-[-0.02em] text-foreground">{t.name}</p>
-                <p className="mt-1 text-sm text-muted-foreground">{SITE.name}</p>
-              </div>
-            ))}
-          </Stagger>
         </Container>
       </Section>
 
