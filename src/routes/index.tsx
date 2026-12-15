@@ -1,218 +1,517 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Pause, Play } from "lucide-react";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { ArrowUpRight, CheckCircle2, Code2, Globe2, Layers, Plus, ShieldCheck, Sparkles, Terminal, Users } from "lucide-react";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 import { SERVICES } from "@/lib/site";
+import { CASES, STUDIO_ASSETS } from "@/lib/content";
+import { pageHead, organizationJsonLd } from "@/lib/seo";
 import { CtaBand } from "@/components/site/Footer";
-import hero1 from "@/assets/hero-1.jpg";
-import hero2 from "@/assets/hero-2.jpg";
-import hero3 from "@/assets/hero-3.jpg";
+import { ArrowLink, CTALink, Reveal, Stagger } from "@/components/site/editorial";
+import { Container, JsonLd, Section } from "@/components/site/page";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "Tabline Studio — Software & websites built in Harare" },
-      { name: "description", content: "Custom websites, mobile apps, AI and IT support for Zimbabwean businesses." },
-      { property: "og:title", content: "Tabline Studio — Software & websites built in Harare" },
-      { property: "og:description", content: "Custom websites, mobile apps, AI and IT support for Zimbabwean businesses." },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      title: "Swutch Tab — Web Agency & Digital Studio | Harare, Zimbabwe",
+      description:
+        "Swutch Tab is a senior-led web agency in Harare, Zimbabwe. We build custom websites, mobile apps, and business systems - plus digital skills training and managed support.",
+      path: "/",
+      image: STUDIO_ASSETS.studio,
+    }),
   component: Index,
 });
 
-const SLIDES = [
-  { img: hero1, title: ["Make", "It", "Digital"], sub: "Websites, software and AI built around how Zimbabwean businesses work.", cta: "Get a Free Quote" },
-  { img: hero2, title: ["Senior", "Engineers", "Only"], sub: "Experienced developers writing production-ready code from day one.", cta: "See Our Work" },
-  { img: hero3, title: ["Grow", "With", "Us"], sub: "Training, operations and support that keep your business moving.", cta: "Talk to Us" },
+const WHY = [
+  {
+    icon: Users,
+    title: "Senior-Led",
+    text: "Experienced engineers on every project. No junior learning curve or silent hand-offs after signing.",
+  },
+  {
+    icon: Code2,
+    title: "Built From Scratch",
+    text: "Every interface and workflow custom-engineered for your exact operations, never bloated templates.",
+  },
+  {
+    icon: Globe2,
+    title: "Harare Based",
+    text: "Engineered for Zimbabwe — EcoCash, Paynow, USD & ZWG ledgers, and low-data mobile networks.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Long-Term Support",
+    text: "We don't disappear after launch. Ongoing updates, team training, and a real engineering partner.",
+  },
+];
+
+const PROCESS = [
+  ["01", "Discovery", "A focused conversation about your business, goals, and what success looks like."],
+  ["02", "Proposal", "Fixed-scope written proposal with deliverables, timeline, and milestones."],
+  ["03", "Design", "Wireframes and mockups shared early — two revision rounds included."],
+  ["04", "Build", "Short, visible iterations with a live staging link from week one."],
+  ["05", "Launch", "Deployment, SSL, DNS, analytics — full QA before go-live."],
+  ["06", "Support", "Recorded walkthrough, documentation, and ongoing monthly care."],
+] as const;
+
+const TESTIMONIALS = [
+  { quote: "Swutch Tab transformed our online presence completely. Professional, fast, and very easy to work with.", name: "Anesu", company: "Tiendeshi" },
+  { quote: "Finally a developer who understands local business needs. Our sales enquiries tripled within a month.", name: "Farai N.", company: "Hipvalley" },
+  { quote: "Our new website looks better than companies 10x our size. Worth every cent.", name: "Mandla", company: "TravelAfrica" },
+  { quote: "They don't just build software — they understand the business problem first.", name: "Rudo C.", company: "Tucky" },
+];
+
+const FAQS = [
+  ["How long does a typical project take?", "Timeline depends on scope and complexity. Most websites take 2–4 weeks, while larger apps and systems are planned in clear milestones."],
+  ["What payment methods do you accept?", "EcoCash, Paynow, bank transfer, USD, and ZWG."],
+  ["Do you offer support after launch?", "Every project includes a post-launch support window. We also offer ongoing managed support."],
+  ["What if I'm not satisfied?", "We work iteratively with staging links and check-ins throughout, so you see progress early and feedback is built in."],
 ];
 
 function Hero() {
-  const [i, setI] = useState(0);
-  const [paused, setPaused] = useState(false);
-  useEffect(() => {
-    if (paused) return;
-    const t = setTimeout(() => setI((n) => (n + 1) % SLIDES.length), 6000);
-    return () => clearTimeout(t);
-  }, [i, paused]);
-  const s = SLIDES[i];
   return (
-    <section className="relative h-[calc(100vh-5rem)] min-h-[640px] overflow-hidden bg-ink text-ink-foreground">
-      {SLIDES.map((sl, n) => (
-        <img key={n} src={sl.img} alt="" width={1920} height={1088} className={`absolute inset-0 size-full object-cover transition-opacity duration-1000 ${n === i ? "opacity-100" : "opacity-0"}`} />
-      ))}
-      <div className="absolute inset-0 bg-hero-overlay" />
-      <div key={i} className="relative mx-auto flex h-full max-w-7xl flex-col justify-center px-6">
-        <span className="inline-flex w-fit animate-rise items-center gap-2 rounded-full border border-ink-foreground/30 px-4 py-1.5 text-xs">
-          <span className="size-1.5 rounded-full bg-accent" /> Harare-based web agency
-        </span>
-        <h1 className="mt-6 animate-rise text-6xl font-extrabold leading-[0.9] md:text-8xl lg:text-9xl">
-          {s.title.map((w) => <span key={w} className="block">{w}</span>)}
-        </h1>
-        <p className="mt-8 max-w-md animate-rise text-lg opacity-80">{s.sub}</p>
-        <div className="mt-8 flex animate-rise items-center gap-6">
-          <Link to="/contact" className="inline-flex items-center gap-2 rounded-full bg-ink-foreground px-7 py-4 font-semibold text-ink">{s.cta} <ArrowUpRight className="size-4" /></Link>
-          <Link to="/services" className="text-sm opacity-70 hover:opacity-100">View all services ↗</Link>
+    <section className="mx-auto max-w-[1440px] px-3 pt-3 sm:px-5 sm:pt-4">
+      <div className="relative isolate flex min-h-[560px] flex-col justify-end overflow-hidden rounded-[28px] bg-[#0B0D12] px-6 py-12 text-white shadow-apple md:min-h-[640px] md:rounded-[36px] md:px-12 md:py-16 lg:px-16">
+        <img
+          src="/istockphoto-2251375869-612x612 (1).jpg"
+          alt="Swutch Tab digital engineering studio workspace in Harare"
+          className="absolute inset-0 -z-20 size-full scale-[1.02] object-cover object-center"
+        />
+        <div
+          aria-hidden
+          className="absolute inset-0 -z-10 bg-gradient-to-tr from-[#0B0D12]/96 via-[#0B0D12]/74 to-[#0B0D12]/36"
+        />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 -z-10 rounded-[inherit] ring-1 ring-inset ring-white/12"
+        />
+
+        <div className="relative z-10 grid gap-10 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-8">
+            <Reveal>
+              <span className="pill-eyebrow-dark">Harare-Based Web Agency · Zimbabwe</span>
+            </Reveal>
+            <Reveal delay={60}>
+              <h1 className="mt-6 font-display text-[clamp(2.85rem,7.2vw,5.75rem)] font-semibold leading-[1.01] tracking-[-0.04em] text-white">
+                We Build Digital Products.
+              </h1>
+            </Reveal>
+          </div>
+          <Reveal delay={120} className="lg:col-span-4">
+            <p className="max-w-md text-[1.0625rem] leading-relaxed text-white/80">
+              Senior-led engineering from Harare. Custom websites, mobile apps, and business systems built for local payments and real-world networks.
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-3.5">
+              <CTALink to="/work" variant="hero" arrow>
+                View Our Work
+              </CTALink>
+              <CTALink to="/contact" variant="glass" arrow>
+                Start a Project
+              </CTALink>
+            </div>
+          </Reveal>
         </div>
       </div>
-      <div className="absolute bottom-8 left-1/2 flex -translate-x-1/2 items-center gap-3">
-        <button aria-label={paused ? "Play" : "Pause"} onClick={() => setPaused(!paused)} className="grid size-9 place-items-center rounded-full border border-ink-foreground/30">
-          {paused ? <Play className="size-4" /> : <Pause className="size-4" />}
-        </button>
-        {SLIDES.map((_, n) => (
-          <button key={n} aria-label={`Slide ${n + 1}`} onClick={() => setI(n)} className={`relative h-2 overflow-hidden rounded-full bg-ink-foreground/30 transition-all ${n === i ? "w-12" : "w-2"}`}>
-            {n === i && <span key={`${i}-${paused}`} className={`absolute inset-y-0 left-0 bg-ink-foreground ${paused ? "w-full" : "animate-progress"}`} />}
-          </button>
+
+      <div className="mt-5 grid gap-4 md:grid-cols-3">
+        {[
+          ["Senior-Led Team", "Experienced engineers directly on every build from discovery to launch."],
+          ["Built for Zimbabwe", "EcoCash, Paynow, USD/ZWG ledgers, and low-data mobile performance."],
+          ["Long-Term Support", "Walkthroughs, documentation, and managed monthly engineering care."],
+        ].map(([title, text]) => (
+          <div
+            key={title}
+            className="rounded-2xl border border-black/[0.06] bg-white p-6 shadow-apple transition-all duration-300 hover:-translate-y-0.5 hover:shadow-apple-hover"
+          >
+            <div className="flex items-center gap-2.5">
+              <span className="inline-flex size-2 rounded-full bg-[#0071E3]" aria-hidden />
+              <p className="font-display text-[1.05rem] font-semibold tracking-[-0.015em] text-[#1D1D1F]">
+                {title}
+              </p>
+            </div>
+            <p className="mt-2.5 text-sm leading-relaxed text-[#6E6E73]">{text}</p>
+          </div>
         ))}
       </div>
     </section>
   );
 }
 
-function Counter({ to, suffix = "" }: { to: number; suffix?: string }) {
-  const [v, setV] = useState(0);
-  const ref = useRef<HTMLSpanElement>(null);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const io = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting) return;
-      io.disconnect();
-      const start = performance.now();
-      const tick = (t: number) => {
-        const p = Math.min(1, (t - start) / 1200);
-        setV(Math.round(to * p));
-        if (p < 1) requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-    });
-    io.observe(el);
-    return () => io.disconnect();
-  }, [to]);
-  return <span ref={ref}>{v}{suffix}</span>;
+function WhySection() {
+  return (
+    <Section className="py-16 md:py-24">
+      <Container>
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
+          <Reveal className="lg:col-span-4 lg:sticky lg:top-24">
+            <span className="pill-eyebrow">Why Swutch Tab</span>
+            <h2 className="mt-5 font-display text-[clamp(2.1rem,4.4vw,3.5rem)] font-semibold leading-[1.04] tracking-[-0.035em] text-[#1D1D1F]">
+              Built for Zimbabwe.
+            </h2>
+            <p className="mt-5 max-w-sm text-[1.0625rem] leading-relaxed text-[#6E6E73]">
+              We combine senior engineering craft with deep local context. EcoCash, Paynow, ZWG, offline resilience — we&apos;ve shipped it in production.
+            </p>
+            <div className="mt-7">
+              <ArrowLink to="/about">More about our studio</ArrowLink>
+            </div>
+          </Reveal>
+          <div className="lg:col-span-8">
+            <Stagger className="grid gap-5 sm:grid-cols-2">
+              {WHY.map((item) => (
+                <div
+                  key={item.title}
+                  className="card-hover rounded-3xl border border-black/[0.06] bg-white p-7 shadow-apple md:p-8"
+                >
+                  <div className="inline-flex size-11 items-center justify-center rounded-xl bg-[#0071E3]/10 text-[#0071E3]">
+                    <item.icon className="size-5" aria-hidden />
+                  </div>
+                  <h3 className="mt-6 font-display text-[1.45rem] font-semibold leading-tight tracking-[-0.02em] text-[#1D1D1F]">
+                    {item.title}
+                  </h3>
+                  <p className="mt-3 text-[15px] leading-relaxed text-[#6E6E73]">{item.text}</p>
+                </div>
+              ))}
+            </Stagger>
+          </div>
+        </div>
+      </Container>
+    </Section>
+  );
 }
 
-const Eyebrow = ({ children }: { children: string }) => <div className="mb-3 text-xs font-semibold uppercase tracking-[0.25em] text-muted-foreground">{children}</div>;
+function Stats() {
+  const stats = [
+    { value: "5+", label: "Production systems delivered" },
+    { value: "2025", label: "Founded in Harare" },
+    { value: "8", label: "Core service practices" },
+    { value: "100%", label: "Senior-led engineering" },
+  ];
+  return (
+    <section className="mx-auto max-w-[1440px] px-3 sm:px-5">
+      <div className="rounded-[28px] bg-[#0B0D12] px-6 py-12 text-white shadow-apple md:rounded-[36px] md:px-12 md:py-16">
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          {stats.map((s) => (
+            <Reveal key={s.label} className="rounded-2xl border border-white/10 bg-white/[0.04] p-6">
+              <p className="font-display text-[2.75rem] font-semibold leading-none tracking-[-0.03em] text-white tabular-nums md:text-[3.5rem]">
+                {s.value}
+              </p>
+              <p className="mt-3 text-sm font-medium text-white/68">{s.label}</p>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
 
-const STEPS = [
-  ["Discovery", "We learn your goals, customers and what a win looks like."],
-  ["Proposal", "A fixed-scope plan with deliverables, timeline and milestones."],
-  ["Design", "Early wireframes and mockups, with two rounds of revisions."],
-  ["Build", "Short sprints and a live preview link from the first week."],
-  ["Launch", "Hosting, domain, SSL, analytics and full testing before go-live."],
-  ["Support", "Walkthrough video, documentation and ongoing care after launch."],
-];
+function TwoSides() {
+  return (
+    <Section className="py-16 md:py-24">
+      <Container>
+        <Reveal className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <div>
+            <span className="pill-eyebrow">What we do</span>
+            <h2 className="mt-5 max-w-2xl font-display text-[clamp(2.1rem,4.4vw,3.5rem)] font-semibold leading-[1.04] tracking-[-0.035em] text-[#1D1D1F]">
+              Two sides of the same coin.
+            </h2>
+          </div>
+          <p className="max-w-md text-[15px] leading-relaxed text-[#6E6E73]">
+            Build the product cleanly, then stick around to run, train, and support the team using it.
+          </p>
+        </Reveal>
 
-const QUOTES = [
-  ["Our online orders doubled in the first two months. The team was quick, clear and easy to reach.", "Tendai M.", "Retail"],
-  ["They took the time to understand our school's fee process before writing a line of code.", "Grace K.", "Education"],
-  ["Our brand finally looks as serious as the work we do.", "Brian S.", "Logistics"],
-  ["Support tickets get answered the same day. It's like having an IT team in-house.", "Nyasha P.", "Finance"],
-];
+        <div className="mt-10 grid gap-6 md:grid-cols-2">
+          <Reveal className="card-hover flex flex-col justify-between rounded-3xl border border-black/[0.06] bg-white p-8 shadow-apple md:p-10">
+            <div>
+              <div className="flex items-center justify-between gap-4">
+                <span className="pill-eyebrow">01 · Build &amp; Train</span>
+                <span className="inline-flex size-10 items-center justify-center rounded-xl bg-[#0071E3]/10 text-[#0071E3]">
+                  <Layers className="size-5" aria-hidden />
+                </span>
+              </div>
+              <h3 className="mt-7 font-display text-[2rem] font-semibold leading-[1.06] tracking-[-0.03em] text-[#1D1D1F]">
+                Build &amp; Train
+              </h3>
+              <p className="mt-4 max-w-md text-[15px] leading-relaxed text-[#6E6E73]">
+                Custom websites, mobile apps, AI systems, and business software — paired with practical digital skills workshops for your team.
+              </p>
+            </div>
+            <div className="mt-8 pt-6 border-t border-black/[0.06]">
+              <ArrowLink to="/services">Explore build capabilities</ArrowLink>
+            </div>
+          </Reveal>
 
-const FAQS = [
-  ["How long does a project take?", "Most projects take 1–4 weeks. A landing page can go live in about a week; a custom web app usually takes 3–4 weeks. You get a firm timeline before you commit."],
-  ["Which payment methods do you accept?", "EcoCash, Paynow, bank transfer, USD and ZWG. Payments are split into milestones."],
-  ["Do you help after launch?", "Yes. Every project includes a recorded walkthrough, documentation and a support window, with monthly care plans available."],
-  ["What if I'm not happy with the result?", "Revision rounds are built into every scope, and you see progress on a preview link throughout — no surprises on launch day."],
-];
+          <Reveal delay={80} className="card-hover flex flex-col justify-between rounded-3xl border border-white/10 bg-[#0B0D12] p-8 text-white shadow-apple md:p-10">
+            <div>
+              <div className="flex items-center justify-between gap-4">
+                <span className="pill-eyebrow-dark">02 · Run &amp; Support</span>
+                <span className="inline-flex size-10 items-center justify-center rounded-xl bg-white/10 text-white">
+                  <Terminal className="size-5" aria-hidden />
+                </span>
+              </div>
+              <h3 className="mt-7 font-display text-[2rem] font-semibold leading-[1.06] tracking-[-0.03em] text-white">
+                Run &amp; Support
+              </h3>
+              <p className="mt-4 max-w-md text-[15px] leading-relaxed text-white/72">
+                Virtual assistants, IT helpdesk, managed operations, and ongoing technical support to keep your systems reliable every week.
+              </p>
+            </div>
+            <div className="mt-8 pt-6 border-t border-white/12">
+              <ArrowLink to="/pricing" tone="light">See monthly care plans</ArrowLink>
+            </div>
+          </Reveal>
+        </div>
+      </Container>
+    </Section>
+  );
+}
+
+function ServicesSection() {
+  return (
+    <Section className="py-12 md:py-20">
+      <Container>
+        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <Reveal>
+            <span className="pill-eyebrow">All services</span>
+            <h2 className="mt-5 font-display text-[clamp(2.1rem,4.4vw,3.5rem)] font-semibold leading-[1.04] tracking-[-0.035em] text-[#1D1D1F]">
+              Everything we offer.
+            </h2>
+          </Reveal>
+          <Reveal delay={60}>
+            <CTALink to="/services" variant="outline" arrow>
+              Explore all 8 services
+            </CTALink>
+          </Reveal>
+        </div>
+
+        <Stagger className="mt-10 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+          {SERVICES.map((s, idx) => (
+            <Link
+              key={s.slug}
+              to="/services/$slug"
+              params={{ slug: s.slug }}
+              className="card-hover group flex min-h-[230px] flex-col rounded-2xl border border-black/[0.06] bg-white p-7 shadow-apple"
+            >
+              <div className="flex items-start justify-between gap-4">
+                <span className="inline-flex rounded-full bg-[#F5F5F7] px-2.5 py-1 font-mono text-[11px] font-medium text-[#6E6E73] tabular-nums">
+                  {String(idx + 1).padStart(2, "0")}
+                </span>
+                <span className="grid size-8 place-items-center rounded-full bg-[#F5F5F7] text-[#1D1D1F] transition-colors group-hover:bg-[#0071E3] group-hover:text-white">
+                  <ArrowUpRight className="size-4" aria-hidden />
+                </span>
+              </div>
+              <h3 className="mt-5 font-display text-[1.35rem] font-semibold leading-[1.12] tracking-[-0.02em] text-[#1D1D1F]">
+                {s.title}
+              </h3>
+              <p className="mt-3 text-[14px] leading-relaxed text-[#6E6E73]">{s.short}</p>
+              <span className="mt-auto pt-6 text-[13px] font-medium text-[#0071E3]">
+                View details →
+              </span>
+            </Link>
+          ))}
+        </Stagger>
+      </Container>
+    </Section>
+  );
+}
+
+function ProcessSection() {
+  return (
+    <Section className="py-16 md:py-24">
+      <Container>
+        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <Reveal>
+            <span className="pill-eyebrow">How we work</span>
+            <h2 className="mt-5 max-w-3xl font-display text-[clamp(2.1rem,4.4vw,3.5rem)] font-semibold leading-[1.04] tracking-[-0.035em] text-[#1D1D1F]">
+              From discovery to launch.
+            </h2>
+          </Reveal>
+          <Reveal delay={60}>
+            <CTALink to="/process" variant="outline" arrow>
+              See full process
+            </CTALink>
+          </Reveal>
+        </div>
+
+        <Stagger className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {PROCESS.map(([num, title, text]) => (
+            <div
+              key={num}
+              className="card-hover rounded-2xl border border-black/[0.06] bg-white p-7 shadow-apple"
+            >
+              <span className="inline-flex rounded-full bg-[#0071E3]/10 px-3 py-1 font-mono text-xs font-semibold text-[#0071E3] tabular-nums">
+                Phase {num}
+              </span>
+              <h3 className="mt-5 font-display text-[1.5rem] font-semibold leading-none tracking-[-0.02em] text-[#1D1D1F]">
+                {title}
+              </h3>
+              <p className="mt-3 text-[15px] leading-relaxed text-[#6E6E73]">{text}</p>
+            </div>
+          ))}
+        </Stagger>
+      </Container>
+    </Section>
+  );
+}
+
+function WorkSection() {
+  const items = [CASES.find((c) => c.slug === "costbrands")!, CASES.find((c) => c.slug === "adlamlogistics")!];
+  return (
+    <Section className="py-16 md:py-24">
+      <Container>
+        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <Reveal>
+            <span className="pill-eyebrow">Selected work</span>
+            <h2 className="mt-5 font-display text-[clamp(2.1rem,4.4vw,3.5rem)] font-semibold leading-[1.04] tracking-[-0.035em] text-[#1D1D1F]">
+              Recent projects.
+            </h2>
+          </Reveal>
+          <Reveal delay={60}>
+            <CTALink to="/work" variant="outline" arrow>
+              View all case studies
+            </CTALink>
+          </Reveal>
+        </div>
+        <div className="mt-10 grid gap-6 md:grid-cols-2">
+          {items.map((item) => (
+            <Reveal key={item.slug}>
+              <Link
+                to="/work/$slug"
+                params={{ slug: item.slug }}
+                className="card-hover group flex h-full flex-col rounded-3xl border border-black/[0.06] bg-white p-4 shadow-apple md:p-5"
+              >
+                <div className="overflow-hidden rounded-2xl bg-[#EBEBF0]">
+                  <img
+                    src={item.cover}
+                    alt={item.client}
+                    loading="lazy"
+                    className="aspect-[16/10] w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                  />
+                </div>
+                <div className="flex flex-1 items-start justify-between gap-4 px-2 pb-2 pt-5">
+                  <div>
+                    <span className="pill-eyebrow">{item.category} · {item.year}</span>
+                    <h3 className="mt-3 font-display text-[1.75rem] font-semibold leading-tight tracking-[-0.025em] text-[#1D1D1F]">
+                      {item.client}
+                    </h3>
+                    <p className="mt-2 max-w-md text-[15px] leading-relaxed text-[#6E6E73]">
+                      {item.summary}
+                    </p>
+                  </div>
+                  <span className="mt-1 grid size-10 shrink-0 place-items-center rounded-full bg-[#F5F5F7] text-[#1D1D1F] transition-colors group-hover:bg-[#1D1D1F] group-hover:text-white">
+                    <ArrowUpRight className="size-4" aria-hidden />
+                  </span>
+                </div>
+              </Link>
+            </Reveal>
+          ))}
+        </div>
+      </Container>
+    </Section>
+  );
+}
+
+function Testimonials() {
+  return (
+    <Section className="py-16 md:py-24">
+      <Container>
+        <Reveal>
+          <span className="pill-eyebrow">Testimonials</span>
+          <h2 className="mt-5 font-display text-[clamp(2.1rem,4.4vw,3.5rem)] font-semibold leading-[1.04] tracking-[-0.035em] text-[#1D1D1F]">
+            Clients who stuck around.
+          </h2>
+        </Reveal>
+        <Stagger className="mt-10 grid gap-5 md:grid-cols-2">
+          {TESTIMONIALS.map((t) => (
+            <div
+              key={t.name + t.company}
+              className="flex flex-col justify-between rounded-3xl border border-black/[0.06] bg-white p-8 shadow-apple"
+            >
+              <div>
+                <Sparkles className="size-4 text-[#0071E3]" aria-hidden />
+                <p className="mt-4 text-[1.0625rem] leading-relaxed text-[#1D1D1F]">“{t.quote}”</p>
+              </div>
+              <div className="mt-8 flex items-center gap-3.5 border-t border-black/[0.06] pt-5">
+                <div className="grid size-10 place-items-center rounded-full bg-[#1D1D1F] text-xs font-semibold text-white">
+                  {t.name
+                    .split(" ")
+                    .map((n) => n[0])
+                    .slice(0, 2)
+                    .join("")}
+                </div>
+                <div>
+                  <p className="text-sm font-semibold text-[#1D1D1F]">{t.name}</p>
+                  <p className="text-xs text-[#6E6E73]">{t.company}</p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </Stagger>
+      </Container>
+    </Section>
+  );
+}
+
+function FaqSection() {
+  return (
+    <Section className="py-16 md:py-24">
+      <Container>
+        <div className="grid gap-10 lg:grid-cols-12">
+          <Reveal className="lg:col-span-4">
+            <span className="pill-eyebrow">FAQs</span>
+            <h2 className="mt-5 font-display text-[clamp(2.1rem,4vw,3.25rem)] font-semibold leading-[1.04] tracking-[-0.035em] text-[#1D1D1F]">
+              Common questions.
+            </h2>
+            <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-[#6E6E73]">
+              Everything teams usually ask before kicking off a build with us.
+            </p>
+            <div className="mt-7 flex items-center gap-2 text-sm font-medium text-[#1D1D1F]">
+              <CheckCircle2 className="size-4 text-[#0071E3]" aria-hidden />
+              <span>Transparent milestones &amp; fixed quotes</span>
+            </div>
+          </Reveal>
+          <Reveal delay={80} className="lg:col-span-8">
+            <div className="rounded-3xl border border-black/[0.06] bg-white px-6 py-2 shadow-apple md:px-9">
+              <Accordion type="single" collapsible>
+                {FAQS.map(([q, a]) => (
+                  <AccordionItem key={q ?? ""} value={q ?? ""} className="border-b border-black/[0.06] last:border-b-0">
+                    <AccordionTrigger className="py-6 text-left font-display text-[1.15rem] font-semibold tracking-[-0.015em] text-[#1D1D1F] hover:no-underline md:text-[1.25rem] [&>svg]:hidden">
+                      <span className="flex w-full items-center justify-between gap-6">
+                        <span>{q}</span>
+                        <span className="grid size-8 shrink-0 place-items-center rounded-full bg-[#F5F5F7] text-[#1D1D1F]">
+                          <Plus className="size-4" />
+                        </span>
+                      </span>
+                    </AccordionTrigger>
+                    <AccordionContent className="pb-6 pr-10 text-[15px] leading-relaxed text-[#6E6E73]">
+                      {a}
+                    </AccordionContent>
+                  </AccordionItem>
+                ))}
+              </Accordion>
+            </div>
+          </Reveal>
+        </div>
+      </Container>
+    </Section>
+  );
+}
 
 function Index() {
   return (
     <>
+      <JsonLd data={organizationJsonLd()} />
       <Hero />
-
-      <section className="mx-auto max-w-7xl px-6 py-24">
-        <Eyebrow>Why us</Eyebrow>
-        <h2 className="max-w-3xl text-4xl font-bold md:text-6xl">Made for Zimbabwe.</h2>
-        <p className="mt-4 max-w-2xl text-lg text-muted-foreground">Senior engineering paired with local know-how — EcoCash, Paynow, ZWG and low-bandwidth users are part of every plan.</p>
-        <div className="mt-12 grid gap-4 md:grid-cols-4">
-          {[["Senior-led", "Experienced engineers on every project."], ["Custom-built", "No templates — code written for your needs."], ["Local", "Based in Harare, built for local realities."], ["Long-term", "We stay on after launch as your partner."]].map(([t, d]) => (
-            <div key={t} className="rounded-2xl border bg-card p-6"><h3 className="text-lg font-bold">{t}</h3><p className="mt-2 text-sm text-muted-foreground">{d}</p></div>
-          ))}
-        </div>
-        <div className="mt-12 grid grid-cols-2 gap-6 border-t pt-12 md:grid-cols-4">
-          {[[<Counter key="a" to={5} suffix="+" />, "Projects delivered"], [<Counter key="b" to={2025} />, "Founded"], [<Counter key="c" to={8} />, "Service areas"], ["Harare", "Home base"]].map(([v, l], n) => (
-            <div key={n}><div className="font-display text-4xl font-bold md:text-5xl">{v}</div><div className="mt-1 text-sm text-muted-foreground">{l}</div></div>
-          ))}
-        </div>
-      </section>
-
-      <section className="bg-secondary py-24">
-        <div className="mx-auto max-w-7xl px-6">
-          <Eyebrow>What we do</Eyebrow>
-          <h2 className="text-4xl font-bold md:text-6xl">Build it. Run it.</h2>
-          <div className="mt-12 grid gap-6 md:grid-cols-2">
-            {[["Build & Train", "Websites, apps, AI and business software — plus practical digital skills for your people.", "websites"], ["Run & Support", "Virtual assistants, IT helpdesk and managed operations that keep things running.", "operations"]].map(([t, d, slug]) => (
-              <div key={t} className="rounded-3xl bg-card p-10">
-                <h3 className="text-3xl font-bold">{t}</h3>
-                <p className="mt-4 text-muted-foreground">{d}</p>
-                <Link to="/services/$slug" params={{ slug }} className="mt-8 inline-flex items-center gap-1 font-semibold">Explore services <ArrowUpRight className="size-4" /></Link>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-7xl px-6 py-24">
-        <Eyebrow>All services</Eyebrow>
-        <h2 className="text-4xl font-bold md:text-6xl">Everything we offer.</h2>
-        <div className="mt-12 grid gap-px overflow-hidden rounded-3xl border bg-border md:grid-cols-4">
-          {SERVICES.map((s, n) => (
-            <Link key={s.slug} to="/services/$slug" params={{ slug: s.slug }} className="group bg-card p-8 transition-colors hover:bg-ink hover:text-ink-foreground">
-              <div className="text-xs opacity-50">0{n + 1}</div>
-              <h3 className="mt-6 text-lg font-bold">{s.title}</h3>
-              <p className="mt-2 text-sm opacity-70">{s.short}</p>
-              <ArrowUpRight className="mt-6 size-5 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      <section className="bg-ink py-24 text-ink-foreground">
-        <div className="mx-auto max-w-7xl px-6">
-          <div className="mb-3 text-xs font-semibold uppercase tracking-[0.25em] opacity-50">How we work</div>
-          <h2 className="text-4xl font-bold md:text-6xl">From first call to launch.</h2>
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
-            {STEPS.map(([t, d], n) => (
-              <div key={t} className="rounded-2xl border border-ink-foreground/15 p-8">
-                <div className="font-display text-4xl font-bold text-accent">0{n + 1}</div>
-                <h3 className="mt-4 text-xl font-bold">{t}</h3>
-                <p className="mt-2 text-sm opacity-70">{d}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-7xl px-6 py-24">
-        <Eyebrow>Testimonials</Eyebrow>
-        <h2 className="text-4xl font-bold md:text-6xl">Clients who stay.</h2>
-        <div className="mt-12 grid gap-6 md:grid-cols-2">
-          {QUOTES.map(([q, n, c]) => (
-            <figure key={n} className="rounded-3xl border bg-card p-8">
-              <blockquote className="text-lg">“{q}”</blockquote>
-              <figcaption className="mt-6 flex items-center gap-3">
-                <span className="grid size-10 place-items-center rounded-full bg-secondary font-bold">{n[0]}</span>
-                <span><span className="block font-semibold">{n}</span><span className="text-sm text-muted-foreground">{c}</span></span>
-              </figcaption>
-            </figure>
-          ))}
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-4xl px-6 pb-12">
-        <Eyebrow>FAQs</Eyebrow>
-        <h2 className="text-4xl font-bold md:text-5xl">Common questions.</h2>
-        <Accordion type="single" collapsible className="mt-8">
-          {FAQS.map(([q, a]) => (
-            <AccordionItem key={q} value={q}>
-              <AccordionTrigger className="text-left text-lg font-semibold">{q}</AccordionTrigger>
-              <AccordionContent className="text-muted-foreground">{a}</AccordionContent>
-            </AccordionItem>
-          ))}
-        </Accordion>
-      </section>
-
+      <WhySection />
+      <Stats />
+      <TwoSides />
+      <ServicesSection />
+      <ProcessSection />
+      <WorkSection />
+      <Testimonials />
+      <FaqSection />
       <CtaBand />
     </>
   );
