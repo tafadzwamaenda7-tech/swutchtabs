@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowUpRight, CheckCircle2, Code2, Globe2, Layers, Plus, ShieldCheck, Sparkles, Terminal, Users } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, Code2, Globe2, Layers, Plus, ShieldCheck, Terminal, Users } from "lucide-react";
 import {
   Accordion,
   AccordionContent,
@@ -430,8 +430,7 @@ function Testimonials() {
               className="flex flex-col justify-between rounded-3xl border border-black/[0.06] bg-white p-8 shadow-apple"
             >
               <div>
-                <Sparkles className="size-4 text-[#0071E3]" aria-hidden />
-                <p className="mt-4 text-[1.0625rem] leading-relaxed text-[#1D1D1F]">“{t.quote}”</p>
+                <p className="text-[1.0625rem] leading-relaxed text-[#1D1D1F]">“{t.quote}”</p>
               </div>
               <div className="mt-8 flex items-center gap-3.5 border-t border-black/[0.06] pt-5">
                 <div className="grid size-10 place-items-center rounded-full bg-[#1D1D1F] text-xs font-semibold text-white">
