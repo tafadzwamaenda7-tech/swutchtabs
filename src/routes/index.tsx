@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight, CheckCircle2, Code2, Globe2, Layers, Plus, ShieldCheck, Terminal, Users } from "lucide-react";
+import { useEffect, useState } from "react";
 import {
   Accordion,
   AccordionContent,
@@ -183,23 +184,49 @@ function WhySection() {
 
 function Stats() {
   const stats = [
-    { value: "5+", label: "Production systems delivered" },
-    { value: "2025", label: "Founded in Harare" },
-    { value: "8", label: "Core service practices" },
-    { value: "100%", label: "Senior-led engineering" },
+    { value: "5+", label: "Production systems delivered", note: "Websites, apps and business systems" },
+    { value: "2025", label: "Founded in Harare", note: "Built for the Zimbabwean market" },
+    { value: "8", label: "Core service practices", note: "From build to run and support" },
+    { value: "100%", label: "Senior-led engineering", note: "Experienced hands on every project" },
   ];
   return (
     <section className="mx-auto max-w-[1440px] px-3 sm:px-5">
-      <div className="rounded-[28px] bg-[#0B0D12] px-6 py-12 text-white shadow-apple md:rounded-[36px] md:px-12 md:py-16">
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          {stats.map((s) => (
-            <Reveal key={s.label} className="rounded-2xl border border-white/10 bg-white/[0.04] p-6">
-              <p className="font-display text-[2.75rem] font-semibold leading-none tracking-[-0.03em] text-white tabular-nums md:text-[3.5rem]">
-                {s.value}
+      <div className="overflow-hidden rounded-[28px] bg-[#0B0D12] text-white shadow-apple md:rounded-[36px]">
+        <div className="grid lg:grid-cols-12">
+          <div className="border-b border-white/10 px-6 py-10 md:px-12 md:py-14 lg:col-span-4 lg:border-b-0 lg:border-r">
+            <Reveal>
+              <span className="pill-eyebrow-dark">Why teams trust us</span>
+              <h2 className="mt-5 font-display text-[clamp(2rem,4vw,3.2rem)] font-semibold leading-[1.05] tracking-[-0.035em] text-white">
+                The numbers
+                <span className="block text-white/45">speak plainly.</span>
+              </h2>
+              <p className="mt-5 max-w-sm text-[15px] leading-relaxed text-white/68">
+                Small studio, senior delivery, practical outcomes. Built to be the kind of partner you can actually reach.
               </p>
-              <p className="mt-3 text-sm font-medium text-white/68">{s.label}</p>
+              <div className="mt-8 hidden items-center gap-3 lg:flex" aria-hidden>
+                <span className="h-px w-10 bg-white/20" />
+                <span className="font-mono text-[10px] tracking-[0.18em] text-white/35 uppercase">Proof points</span>
+              </div>
             </Reveal>
-          ))}
+          </div>
+          <div className="px-6 py-8 md:px-10 md:py-10 lg:col-span-8">
+            <div className="grid gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-2">
+              {stats.map((s, i) => (
+                <Reveal key={s.label} delay={i * 60} className="bg-[#0B0D12] p-6 md:p-7">
+                  <div className="flex items-start justify-between gap-4">
+                    <p className="font-display text-[2.75rem] font-semibold leading-none tracking-[-0.03em] text-white tabular-nums md:text-[3.5rem]">
+                      {s.value}
+                    </p>
+                    <span className="font-mono text-[11px] tracking-[0.14em] text-white/30">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                  </div>
+                  <p className="mt-4 text-sm font-semibold text-white">{s.label}</p>
+                  <p className="mt-1.5 text-[13px] leading-relaxed text-white/55">{s.note}</p>
+                </Reveal>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -220,6 +247,11 @@ function TwoSides() {
           <p className="max-w-md text-[15px] leading-relaxed text-[#6E6E73]">
             Build the product cleanly, then stick around to run, train, and support the team using it.
           </p>
+        </Reveal>
+        <Reveal delay={40} className="mt-6 flex flex-wrap gap-2">
+          {["Websites & apps", "Mobile & systems", "EcoCash & Paynow", "AI & automation", "Training & support"].map((t) => (
+            <span key={t} className="rounded-full border border-black/[0.08] bg-white px-3.5 py-1.5 text-[12px] font-medium text-[#6E6E73] shadow-apple">{t}</span>
+          ))}
         </Reveal>
 
         <div className="mt-10 grid gap-6 md:grid-cols-2">
@@ -414,40 +446,118 @@ function WorkSection() {
 }
 
 function Testimonials() {
+  const [active, setActive] = useState(0);
+
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      setActive((current) => (current - 1 + TESTIMONIALS.length) % TESTIMONIALS.length);
+    }, 3400);
+    return () => window.clearInterval(id);
+  }, []);
+
+  const total = TESTIMONIALS.length;
+  const slot = (index: number) => {
+    let d = index - active;
+    if (d > total / 2) d -= total;
+    if (d < -total / 2) d += total;
+    return d; // -1 top, 0 center, 1 bottom
+  };
+
   return (
-    <Section className="py-16 md:py-24">
+    <Section className="py-16 md:py-24 overflow-hidden">
       <Container>
-        <Reveal>
-          <span className="pill-eyebrow">Testimonials</span>
-          <h2 className="mt-5 font-display text-[clamp(2.1rem,4.4vw,3.5rem)] font-semibold leading-[1.04] tracking-[-0.035em] text-[#1D1D1F]">
-            Clients who stuck around.
-          </h2>
-        </Reveal>
-        <Stagger className="mt-10 grid gap-5 md:grid-cols-2">
-          {TESTIMONIALS.map((t) => (
-            <div
-              key={t.name + t.company}
-              className="flex flex-col justify-between rounded-3xl border border-black/[0.06] bg-white p-8 shadow-apple"
-            >
-              <div>
-                <p className="text-[1.0625rem] leading-relaxed text-[#1D1D1F]">“{t.quote}”</p>
-              </div>
-              <div className="mt-8 flex items-center gap-3.5 border-t border-black/[0.06] pt-5">
-                <div className="grid size-10 place-items-center rounded-full bg-[#1D1D1F] text-xs font-semibold text-white">
-                  {t.name
-                    .split(" ")
-                    .map((n) => n[0])
-                    .slice(0, 2)
-                    .join("")}
-                </div>
-                <div>
-                  <p className="text-sm font-semibold text-[#1D1D1F]">{t.name}</p>
-                  <p className="text-xs text-[#6E6E73]">{t.company}</p>
-                </div>
-              </div>
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
+          <Reveal className="lg:col-span-4">
+            <span className="pill-eyebrow">Testimonials</span>
+            <h2 className="mt-5 font-display text-[clamp(2.1rem,4.4vw,3.5rem)] font-semibold leading-[1.04] tracking-[-0.035em] text-[#1D1D1F]">
+              Trusted by teams
+              <span className="block text-[#6E6E73]">that value clarity.</span>
+            </h2>
+            <p className="mt-5 max-w-sm text-[15px] leading-relaxed text-[#6E6E73]">
+              Real feedback from businesses we helped show up better online and run more smoothly.
+            </p>
+
+            <div className="mt-8 flex items-center gap-2.5">
+              {TESTIMONIALS.map((t, i) => {
+                const isActive = i === active;
+                return (
+                  <button
+                    key={t.name + t.company}
+                    type="button"
+                    aria-label={`Show testimonial ${i + 1}`}
+                    aria-pressed={isActive}
+                    onClick={() => setActive(i)}
+                    className={`h-2 rounded-full transition-all duration-300 ${isActive ? "w-7 bg-[#0071E3]" : "w-2 bg-black/15 hover:bg-black/30"}`}
+                  />
+                );
+              })}
             </div>
-          ))}
-        </Stagger>
+          </Reveal>
+
+          <div className="lg:col-span-8">
+            <div className="relative h-[430px] sm:h-[360px] md:h-[340px]" aria-live="polite">
+              {TESTIMONIALS.map((t, i) => {
+                const d = slot(i);
+                const isCenter = d === 0;
+                const isVisible = Math.abs(d) <= 1;
+                const translate =
+                  d === -1 ? "-translate-y-[112%] scale-[0.96]" :
+                  d === 0 ? "translate-y-0 scale-100" :
+                  d === 1 ? "translate-y-[112%] scale-[0.96]" :
+                  "translate-y-[220%] scale-[0.92]";
+
+                return (
+                  <article
+                    key={t.name + t.company}
+                    className={`absolute inset-x-0 top-1/2 origin-center rounded-2xl border bg-white p-6 shadow-apple transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] md:p-7 ${
+                      isCenter ? "border-[#0071E3]/25 z-20" : "border-black/[0.06] z-10"
+                    } ${translate}`}
+                    style={{
+                      opacity: isCenter ? 1 : isVisible ? 0.42 : 0,
+                      filter: isCenter ? "none" : "saturate(0.7)",
+                      pointerEvents: isCenter ? "auto" : "none",
+                      marginTop: "-7.5rem",
+                    }}
+                    aria-hidden={!isCenter}
+                  >
+                    <div
+                      className={`absolute left-0 top-6 bottom-6 w-1 rounded-full transition-colors duration-500 ${isCenter ? "bg-[#0071E3]" : "bg-black/10"}`}
+                      aria-hidden
+                    />
+                    <div className="pl-5">
+                      <div className="flex items-start justify-between gap-4">
+                        <p className={`max-w-2xl text-[1rem] leading-relaxed md:text-[1.0625rem] ${isCenter ? "text-[#1D1D1F]" : "text-[#1D1D1F]/80"}`}>
+                          &ldquo;{t.quote}&rdquo;
+                        </p>
+                        <span
+                          className={`hidden shrink-0 font-display text-4xl leading-none md:block ${isCenter ? "text-[#0071E3]/25" : "text-black/[0.08]"}`}
+                          aria-hidden
+                        >
+                          &rdquo;
+                        </span>
+                      </div>
+
+                      <div className="mt-6 flex items-center justify-between gap-4 border-t border-black/[0.06] pt-5">
+                        <div className="flex items-center gap-3.5">
+                          <div className={`grid size-10 place-items-center rounded-full text-xs font-semibold text-white transition-colors duration-500 ${isCenter ? "bg-[#0071E3]" : "bg-[#1D1D1F]"}`}>
+                            {t.name.split(" ").map((n) => n[0]).slice(0, 2).join("")}
+                          </div>
+                          <div>
+                            <p className="text-sm font-semibold text-[#1D1D1F]">{t.name}</p>
+                            <p className="text-xs text-[#6E6E73]">{t.company}</p>
+                          </div>
+                        </div>
+                        <span className="font-mono text-[10px] tracking-[0.16em] text-[#6E6E73]/60 uppercase">
+                          0{i + 1}
+                        </span>
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        </div>
       </Container>
     </Section>
   );

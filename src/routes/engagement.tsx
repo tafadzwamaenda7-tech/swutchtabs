@@ -70,7 +70,7 @@ function Engagement() {
               </p>
               <div className="mt-10">
                 <CTALink to="/contact" variant="brand" arrow>
-                  Customize your project
+                  Start a project
                 </CTALink>
               </div>
             </div>
@@ -89,7 +89,7 @@ function Engagement() {
             </Reveal>
             <Reveal delay={80} className="lg:col-span-4 lg:col-start-9">
               <p className="text-lg leading-relaxed text-muted-foreground">
-                No surprise hand-offs. You will know what is happening, what comes next and who owns each decision.
+                No surprise hand-offs. You'll know what's happening, what comes next, and who owns each decision.
               </p>
             </Reveal>
           </div>

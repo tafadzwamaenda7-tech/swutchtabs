@@ -173,12 +173,15 @@ export function Header() {
               Start a Project
               <ArrowUpRight className="size-4" aria-hidden />
             </Link>
-            <a
-              href={`mailto:${SITE.email}`}
-              className="block text-center text-sm font-medium text-[#6E6E73] hover:text-[#1D1D1F]"
-            >
-              {SITE.email}
-            </a>
+            <div className="flex items-center justify-center gap-4 text-sm font-medium text-[#6E6E73]">
+              <a href={`mailto:${SITE.email}`} className="hover:text-[#1D1D1F]">
+                Email us
+              </a>
+              <span className="size-1 rounded-full bg-black/20" aria-hidden />
+              <a href={`tel:${SITE.phone.replace(/\s/g, "")}`} className="hover:text-[#1D1D1F]">
+                {SITE.phone}
+              </a>
+            </div>
           </div>
         </div>
       </div>

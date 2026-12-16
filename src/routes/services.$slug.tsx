@@ -1,7 +1,7 @@
-﻿import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useState } from "react";
 import { ArrowUpRight, Check } from "lucide-react";
-import { getService, SERVICES } from "@/lib/site";
+import { getService, SERVICES, SITE, whatsappLink } from "@/lib/site";
 import { STUDIO_ASSETS } from "@/lib/content";
 import { pageHead } from "@/lib/seo";
 import { CtaBand } from "@/components/site/Footer";
@@ -89,7 +89,7 @@ function ServicePage() {
         actions={
           <>
             <CTALink to="/contact" search={{ service: s.slug }} variant="hero" arrow>
-              Request a quote
+              Get a project plan
             </CTALink>
             <CTALink to="/engagement" variant="glass" arrow>
               How we work

@@ -60,7 +60,7 @@ function Services() {
             <Container>
               <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
                 <Reveal className="lg:col-span-4 lg:sticky lg:top-24 lg:self-start">
-                  <span className="pill-eyebrow">0{gi + 1} · Practice</span>
+                  <span className="pill-eyebrow">0{gi + 1} / Practice</span>
                   <h2 className="mt-5 font-display text-[clamp(2rem,4vw,3.25rem)] font-semibold leading-[1.04] tracking-[-0.035em] text-[#1D1D1F]">
                     {group.label}
                   </h2>

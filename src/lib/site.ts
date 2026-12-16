@@ -1,6 +1,6 @@
 export const SITE = {
   name: "Swutch Tab",
-  tagline: "Web agency • Harare",
+  tagline: "Web agency - Harare",
   email: "swutchtab@gmail.com",
   phone: "+263 78 668 2894",
   whatsapp: "263786682894",
@@ -101,3 +101,7 @@ export const SERVICES: Service[] = [
 ];
 
 export const getService = (slug: string) => SERVICES.find((s) => s.slug === slug);
+
+export function whatsappLink(message: string) {
+  return `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(message)}`;
+}
