@@ -159,38 +159,116 @@ export type Post = {
 
 export const POSTS: Post[] = [
   {
+    slug: "what-to-prepare-before-hiring-a-web-developer",
+    title: "What to prepare before hiring a web developer in Zimbabwe",
+    excerpt:
+      "A good website project starts before design. Here is what to gather so you get a clearer quote, faster timeline, and a better result.",
+    category: "Planning",
+    date: "2026-04-12",
+    author: "Tafadzwa Moyo",
+    readTime: "6 min read",
+    cover: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1600&q=80",
+    body: [
+      { heading: "Know the job the website must do", paragraphs: ["Before you talk to a developer, write down the one main action you want visitors to take. That might be calling your business, sending a WhatsApp message, requesting a quote, booking a service, or buying a product.", "When the goal is clear, every design and content decision becomes easier. When it is vague, projects drift and costs grow."] },
+      { heading: "Gather the basics", paragraphs: ["You do not need perfect copy, but you should have your business name, services, contact details, locations, logo, and a few real photos if available. If you have testimonials, price ranges you prefer not to publish, or common customer questions, those help too.", "A developer can help shape the message, but the project moves faster when the core facts are ready."] },
+      { heading: "Bring examples, not just opinions", paragraphs: ["If there are websites you like, save them and note what you like about them: the layout, the colours, the simplicity, or the way they explain services. This gives your developer a useful direction without forcing a copy.", "The best brief is simple: who you serve, what you offer, what makes you different, and what a successful website would do for your business."] }
+    ]
+  },
+  {
+    slug: "why-your-business-needs-more-than-a-facebook-page",
+    title: "Why your business needs more than a Facebook page",
+    excerpt:
+      "Social media is useful, but it is rented space. A website gives your business credibility, control, and a place customers can trust.",
+    category: "Web Strategy",
+    date: "2026-04-05",
+    author: "Tanatswa Dube",
+    readTime: "5 min read",
+    cover: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=80",
+    body: [
+      { heading: "Social media is where people discover you", paragraphs: ["A Facebook or Instagram page can be great for visibility. It helps people find you, see recent work, and message quickly. For many Zimbabwean businesses, social media is the first point of contact.", "But social platforms change rules, layouts, and reach. You do not control how your business appears, and important information can get buried under posts."] },
+      { heading: "A website is where people decide", paragraphs: ["When someone is serious, they usually look for a proper website. They want to understand your services, see proof, check contact details, and feel confident that the business is real.", "A website gives you one clear place to explain what you do, show your work, and guide visitors to call, WhatsApp, or request a quote."] },
+      { heading: "Use both, with the right roles", paragraphs: ["The best setup is not social media or a website. It is both. Use social media for attention and conversation, and use your website for trust, structure, and conversions.", "Think of your website as your digital office. It works even when you are not posting."] }
+    ]
+  },
+  {
+    slug: "whatsapp-website-how-customers-should-reach-you",
+    title: "WhatsApp, website, or both: how customers should reach you",
+    excerpt:
+      "Customers want quick answers, but your business also needs structure. Here is how to make WhatsApp and your website work together.",
+    category: "Sales",
+    date: "2026-03-28",
+    author: "Kudakwashe Banda",
+    readTime: "5 min read",
+    cover: "https://images.unsplash.com/photo-1611746872915-64382b5c76da?auto=format&fit=crop&w=1600&q=80",
+    body: [
+      { heading: "WhatsApp is familiar and fast", paragraphs: ["In Zimbabwe, WhatsApp is often the easiest way for a customer to start a conversation. It feels personal, quick, and low effort. That makes it powerful for enquiries.", "The problem is that WhatsApp alone can leave customers asking the same basic questions: What do you do? Where are you? How much does it cost? Do you have proof?"] },
+      { heading: "Your website should do the explaining", paragraphs: ["A website can answer common questions before the chat starts. It can show your services, past work, process, and contact options. That means the people who message you are better informed and more serious.", "When a website hands over to WhatsApp with a prefilled message, you get the speed of chat and the context of a proper enquiry."] },
+      { heading: "Make the next step obvious", paragraphs: ["Every page should make it easy to take action. Use clear buttons, visible contact details, and a simple form for people who prefer email.", "The goal is not more channels. It is less friction."] }
+    ]
+  },
+  {
+    slug: "what-a-good-small-business-website-must-include",
+    title: "What a good small business website must include",
+    excerpt:
+      "A beautiful homepage is not enough. These are the pages and details that help a website earn trust and generate enquiries.",
+    category: "Web Strategy",
+    date: "2026-03-22",
+    author: "Tafadzwa Moyo",
+    readTime: "6 min read",
+    cover: "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=1600&q=80",
+    body: [
+      { heading: "Clarity comes first", paragraphs: ["Within a few seconds, a visitor should know what you do, who you serve, and where you operate. A strong headline, simple service summary, and clear contact action do more than fancy effects.", "If people have to guess, they leave."] },
+      { heading: "Proof builds confidence", paragraphs: ["Trust comes from evidence. Show real work, testimonials, business details, photos, and a clear process. Even a small portfolio or a few honest case studies can make a big difference.", "A good website reduces doubt before the first conversation."] },
+      { heading: "Make it easy to contact you", paragraphs: ["Your phone number, WhatsApp, email, and location should be easy to find. Contact forms should be short and useful. If you serve Harare or specific areas, say so clearly.", "The best websites feel helpful, not complicated."] }
+    ]
+  },
+  {
+    slug: "what-happens-after-your-website-launches",
+    title: "What happens after your website launches",
+    excerpt:
+      "Launching a website is the start, not the finish. Good maintenance keeps your site secure, fast, and useful as your business grows.",
+    category: "Support",
+    date: "2026-03-20",
+    author: "Rumbidzai Ncube",
+    readTime: "6 min read",
+    cover: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1600&q=80",
+    body: [
+      { heading: "A website is a living business tool", paragraphs: ["After launch, your business will change. You may add services, update prices, run promotions, or need new pages. A website should be easy to update so it stays accurate.", "An outdated website can quietly damage trust. Customers notice old phone numbers, broken forms, and missing information."] },
+      { heading: "Maintenance protects the basics", paragraphs: ["Behind the scenes, websites need updates, backups, uptime checks, and security care. If your site collects enquiries or payments, this matters even more.", "Regular checks also catch small issues before they become expensive problems, like a contact form that stopped sending messages."] },
+      { heading: "Use real data to improve", paragraphs: ["After launch, analytics show how people actually use the site. You can see which pages get attention, where visitors drop off, and what leads to enquiries.", "That turns your website from a one-time project into a tool that keeps improving."] }
+    ]
+  },
+  {
+    slug: "how-to-accept-payments-online-in-zimbabwe",
+    title: "How to accept payments online in Zimbabwe: what business owners should know",
+    excerpt:
+      "From EcoCash to card payments, online checkout should match how your customers already pay. Here is the practical view.",
+    category: "Payments",
+    date: "2026-03-14",
+    author: "Kudakwashe Banda",
+    readTime: "6 min read",
+    cover: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1600&q=80",
+    body: [
+      { heading: "Start with your customer", paragraphs: ["The right payment setup depends on who is paying you. Some customers prefer EcoCash, some want bank or card options, and some need a simple proof-of-payment flow.", "The best checkout is the one your customers trust and can complete without confusion."] },
+      { heading: "Make the process clear", paragraphs: ["People abandon payments when the steps feel uncertain. Show the amount clearly, confirm what happens after payment, and send a receipt or confirmation message.", "If a payment fails, the customer should know what happened and what to do next."] },
+      { heading: "Plan for records", paragraphs: ["Payments are not just about collection. You also need records for reconciliation, support, and accounting. Every transaction should be traceable to an order, invoice, or customer.", "A good payment flow saves time long after the money arrives."] }
+    ]
+  },
+  {
     slug: "machine-learning-where-to-start-zimbabwe",
     title: "Where machine learning actually pays off for a Zimbabwean business",
     excerpt:
-      "Machine learning is not just for tech giants. These are the three problems where it earns its keep for local businesses — and the ones where it does not.",
+      "Machine learning is not just for tech giants. These are the three problems where it earns its keep for local businesses - and the ones where it does not.",
     category: "Machine Learning",
     date: "2026-03-10",
     author: "Kudakwashe Banda",
     readTime: "7 min read",
-    cover: heroSystems,
+    cover: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1600&q=80",
     body: [
-      {
-        heading: "Start with a decision, not a dataset",
-        paragraphs: [
-          "The businesses that get value from machine learning start with a decision they make every week and get wrong often — how much stock to order, which customers to chase, which loans are about to go bad. The model exists to make that one decision better.",
-          "If you cannot name the decision, you are not ready for a model. Buy a dashboard first and learn what you actually need to see.",
-        ],
-      },
-      {
-        heading: "Forecasting is the easiest win",
-        paragraphs: [
-          "Demand forecasting is the most reliable starting point in Zimbabwe. Sales, rainfall and price history are usually captured somewhere already, and even a modest model beats ordering on gut feel during planting or festive seasons.",
-          "The measure of success is simple: fewer stock-outs and less cash stuck in slow-moving lines. If a forecast cannot move one of those numbers, it is a science project, not a tool.",
-        ],
-      },
-      {
-        heading: "Keep a human in the loop",
-        paragraphs: [
-          "A good model states its confidence and hands the uncertain cases to a person. Buyers and loan officers know things the data does not — a supplier's reliability, a customer's character — and the system should make room for that judgement, not replace it.",
-          "Build for explainability from day one. A number a manager cannot interrogate is a number they will not trust.",
-        ],
-      },
-    ],
+      { heading: "Start with a decision, not a dataset", paragraphs: ["The businesses that get value from machine learning start with a decision they make every week and get wrong often - how much stock to order, which customers to chase, which loans are about to go bad. The model exists to make that one decision better.", "If you cannot name the decision, you are not ready for a model. Buy a dashboard first and learn what you actually need to see."] },
+      { heading: "Forecasting is the easiest win", paragraphs: ["Demand forecasting is the most reliable starting point in Zimbabwe. Sales, rainfall and price history are usually captured somewhere already, and even a modest model beats ordering on gut feel during planting or festive seasons.", "The measure of success is simple: fewer stock-outs and less cash stuck in slow-moving lines. If a forecast cannot move one of those numbers, it is a science project, not a tool."] },
+      { heading: "Keep a human in the loop", paragraphs: ["A good model states its confidence and hands the uncertain cases to a person. Buyers and loan officers know things the data does not - a supplier's reliability, a customer's character - and the system should make room for that judgement, not replace it.", "Build for explainability from day one. A number a manager cannot interrogate is a number they will not trust."] }
+    ]
   },
   {
     slug: "digital-marketing-budget-that-works",
@@ -201,30 +279,12 @@ export const POSTS: Post[] = [
     date: "2026-03-03",
     author: "Tanatswa Dube",
     readTime: "6 min read",
-    cover: hero2,
+    cover: "https://images.unsplash.com/photo-1533750349088-cd871a92f312?auto=format&fit=crop&w=1600&q=80",
     body: [
-      {
-        heading: "Track the sale, not the likes",
-        paragraphs: [
-          "A boosted post that reaches ten thousand people is worth nothing if you cannot tell whether any of them walked in. Before you spend, put tracking in place: a landing page per offer, a WhatsApp link with a source tag, and a simple sheet linking enquiries to spend.",
-          "Once a dollar can be traced to an enquiry, decisions get easy. Until then, you are guessing with real money.",
-        ],
-      },
-      {
-        heading: "Split the budget three ways",
-        paragraphs: [
-          "A workable split is roughly half to proven paid channels, a quarter to content and social that builds the brand, and a quarter to tests — a new offer, a new audience, a new landing page.",
-          "The test quarter is where next quarter's winning campaign comes from. Without it, your spend slowly goes stale.",
-        ],
-      },
-      {
-        heading: "Kill losing ads fast",
-        paragraphs: [
-          "Review performance weekly. Pause anything above your target cost per lead and move that budget to what is working. Small businesses rarely lose to better competitors — they lose by leaving money in ads that have stopped performing.",
-          "Keep a short, honest report: what you spent, what it brought, and what changes next month.",
-        ],
-      },
-    ],
+      { heading: "Track the sale, not the likes", paragraphs: ["A boosted post that reaches ten thousand people is worth nothing if you cannot tell whether any of them walked in. Before you spend, put tracking in place: a landing page per offer, a WhatsApp link with a source tag, and a simple sheet linking enquiries to spend.", "Once a dollar can be traced to an enquiry, decisions get easy. Until then, you are guessing with real money."] },
+      { heading: "Split the budget three ways", paragraphs: ["A workable split is roughly half to proven paid channels, a quarter to content and social that builds the brand, and a quarter to tests - a new offer, a new audience, a new landing page.", "The test quarter is where next quarter's winning campaign comes from. Without it, your spend slowly goes stale."] },
+      { heading: "Kill losing ads fast", paragraphs: ["Review performance weekly. Pause anything above your target cost per lead and move that budget to what is working. Small businesses rarely lose to better competitors - they lose by leaving money in ads that have stopped performing.", "Keep a short, honest report: what you spent, what it brought, and what changes next month."] }
+    ]
   },
   {
     slug: "local-seo-getting-found-harare",
@@ -235,30 +295,12 @@ export const POSTS: Post[] = [
     date: "2026-02-24",
     author: "Tanatswa Dube",
     readTime: "5 min read",
-    cover: hero1,
+    cover: "https://images.unsplash.com/photo-1674027392842-29f8354e236c?auto=format&fit=crop&w=1600&q=80",
     body: [
-      {
-        heading: "Your Google Business profile is the front door",
-        paragraphs: [
-          "For most local businesses, the Google Business profile does more heavy lifting than the website. Keep your name, address, hours and phone number exactly consistent everywhere, add real photos, and collect reviews from happy customers on a routine.",
-          "Reviews move rankings and win the click. Ask at the moment of a good experience, and reply to every one — good or bad.",
-        ],
-      },
-      {
-        heading: "Write for the way people actually search",
-        paragraphs: [
-          "People search in phrases, not keywords: the service, the place, sometimes the problem. Build a clear page for each service and each area you serve, answering the questions a customer would ask.",
-          "One strong page about what you do, where you do it and how to reach you will beat a dozen thin pages every time.",
-        ],
-      },
-      {
-        heading: "Speed is a ranking factor you can feel",
-        paragraphs: [
-          "Google rewards sites that load quickly on mobile, and your visitors certainly do. Compress images, cut unnecessary scripts and test on a real phone over a slow connection.",
-          "Local SEO is not a trick. It is consistency, clear pages and speed — the same things that make a site good for the people who land on it.",
-        ],
-      },
-    ],
+      { heading: "Your Google Business profile is the front door", paragraphs: ["For most local businesses, the Google Business profile does more heavy lifting than the website. Keep your name, address, hours and phone number exactly consistent everywhere, add real photos, and collect reviews from happy customers on a routine.", "Reviews move rankings and win the click. Ask at the moment of a good experience, and reply to every one - good or bad."] },
+      { heading: "Write for the way people actually search", paragraphs: ["People search in phrases, not keywords: the service, the place, sometimes the problem. Build a clear page for each service and each area you serve, answering the questions a customer would ask.", "One strong page about what you do, where you do it and how to reach you will beat a dozen thin pages every time."] },
+      { heading: "Speed is a ranking factor you can feel", paragraphs: ["Google rewards sites that load quickly on mobile, and your visitors certainly do. Compress images, cut unnecessary scripts and test on a real phone over a slow connection.", "Local SEO is not a trick. It is consistency, clear pages and speed - the same things that make a site good for the people who land on it."] }
+    ]
   },
   {
     slug: "low-data-websites-zimbabwe",
@@ -269,64 +311,28 @@ export const POSTS: Post[] = [
     date: "2026-02-18",
     author: "Tafadzwa Moyo",
     readTime: "6 min read",
-    cover: heroStudio,
+    cover: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=1600&q=80",
     body: [
-      {
-        heading: "The bundle is the browser",
-        paragraphs: [
-          "In Zimbabwe, the gating factor for a website is rarely the phone — it is the data bundle the visitor is protecting. A homepage that quietly pulls three megabytes of uncompressed hero images can feel expensive to open, and people notice.",
-          "Designing for that reality is not about stripping the site down to plain text. It is about being deliberate: choosing what loads first, what waits, and what never needs to load at all.",
-        ],
-      },
-      {
-        heading: "Start with the first paint",
-        paragraphs: [
-          "The number that matters is how quickly something meaningful appears on screen. Compress and size your hero image, serve it in a modern format, and let everything below the fold lazy-load as the visitor scrolls.",
-          "Fonts deserve the same scrutiny. Two weights of two families, subset and preloaded, will look refined while costing a fraction of a full web-font bundle.",
-        ],
-      },
-      {
-        heading: "Measure on a real phone",
-        paragraphs: [
-          "Test on the phones your customers actually carry, on the networks they actually use. Throttle the connection and watch the first meaningful paint, not a number from a lab tool on fast wi-fi.",
-          "Once you can see what the visitor experiences, the fixes tend to be obvious — and usually smaller than you feared.",
-        ],
-      },
-    ],
+      { heading: "The bundle is the browser", paragraphs: ["In Zimbabwe, the gating factor for a website is rarely the phone - it is the data bundle the visitor is protecting. A homepage that quietly pulls three megabytes of uncompressed hero images can feel expensive to open, and people notice.", "Designing for that reality is not about stripping the site down to plain text. It is about being deliberate: choosing what loads first, what waits, and what never needs to load at all."] },
+      { heading: "Start with the first paint", paragraphs: ["The number that matters is how quickly something meaningful appears on screen. Compress and size your hero image, serve it in a modern format, and let everything below the fold lazy-load as the visitor scrolls.", "Fonts deserve the same scrutiny. Two weights of two families, subset and preloaded, will look refined while costing a fraction of a full web-font bundle."] },
+      { heading: "Measure on a real phone", paragraphs: ["Test on the phones your customers actually carry, on the networks they actually use. Throttle the connection and watch the first meaningful paint, not a number from a lab tool on fast wi-fi.", "Once you can see what the visitor experiences, the fixes tend to be obvious - and usually smaller than you feared."] }
+    ]
   },
   {
-    slug: "ecocash-vs-paynow-checkout",
-    title: "EcoCash vs Paynow: choosing the right checkout",
+    slug: "when-a-spreadsheet-is-not-enough",
+    title: "When a spreadsheet is no longer enough for your business",
     excerpt:
-      "Both move money, but they suit different products. A practical guide to picking the checkout your customers trust.",
-    category: "Payments",
-    date: "2026-01-29",
-    author: "Kudakwashe Banda",
-    readTime: "5 min read",
-    cover: heroPayments,
+      "Spreadsheets are useful until they become the system. Here are the signs your business needs a proper workflow or app.",
+    category: "Business Systems",
+    date: "2026-02-10",
+    author: "Rumbidzai Ncube",
+    readTime: "6 min read",
+    cover: "https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=1600&q=80",
     body: [
-      {
-        heading: "What each one is good at",
-        paragraphs: [
-          "EcoCash shines when most of your customers are already inside the wallet — a fast, familiar prompt on their handset. Paynow is broader: it fronts several methods behind one integration, which is valuable when you cannot predict how each customer will pay.",
-          "The honest answer for most businesses is that you do not have to choose once and for all. You can offer both and let the customer pick what is easiest in the moment.",
-        ],
-      },
-      {
-        heading: "Think about settlement and reconciliation",
-        paragraphs: [
-          "A checkout is only half the job. The other half is knowing which order a payment belongs to and reconciling it against your books in USD and ZWG.",
-          "Build the reference into the payment from the start so a transaction can always be traced back to a specific invoice, whatever method the customer chose.",
-        ],
-      },
-      {
-        heading: "Design the failure path",
-        paragraphs: [
-          "Mobile payments fail: wrong PIN, no float, dropped signal. A good checkout tells the customer exactly what happened and how to retry, instead of leaving them staring at a spinner.",
-          "Where possible, confirm the payment server-side before you mark an order as paid — never trust the browser alone.",
-        ],
-      },
-    ],
+      { heading: "The warning signs", paragraphs: ["If your team is copying the same data into multiple files, losing track of the latest version, or relying on one person who understands the spreadsheet, the system is fragile.", "Spreadsheets are great tools, but they are not always good business systems."] },
+      { heading: "What a proper system gives you", paragraphs: ["A simple business system can add roles, approvals, records, notifications, reports, and a clear audit trail. It makes work easier to repeat and easier to hand over.", "The goal is not complexity. It is control and visibility."] },
+      { heading: "Start small", paragraphs: ["You do not need to automate everything at once. Start with the process that causes the most pain: orders, bookings, stock, school fees, or customer follow-ups.", "A focused system that solves one real problem is better than a big system nobody uses."] }
+    ]
   },
   {
     slug: "ai-in-a-small-business",
@@ -337,30 +343,12 @@ export const POSTS: Post[] = [
     date: "2026-01-08",
     author: "Tanatswa Dube",
     readTime: "7 min read",
-    cover: heroArchitecture,
+    cover: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1600&q=80",
     body: [
-      {
-        heading: "Answer the questions you answer all day",
-        paragraphs: [
-          "Most small businesses field the same handful of questions — prices, opening hours, availability. A well-scoped assistant on WhatsApp or your website can handle those around the clock and hand anything unusual to a person.",
-          "The trick is to keep it narrow. An assistant that knows your exact policies and prices is more useful than a general one that guesses.",
-        ],
-      },
-      {
-        heading: "Turn documents into records",
-        paragraphs: [
-          "Invoices, delivery notes and handwritten forms pile up. Modern tools can read them and turn them into structured data your team can actually search, without re-typing every line.",
-          "Start with one document type you handle often, prove it is accurate, then expand.",
-        ],
-      },
-      {
-        heading: "See your numbers without a report",
-        paragraphs: [
-          "A simple dashboard that refreshes daily does more for decision-making than a monthly PDF nobody reads. Sales, stock and cash in one view, updated automatically.",
-          "The goal is not complexity — it is cutting the delay between something happening and you knowing about it.",
-        ],
-      },
-    ],
+      { heading: "Answer the questions you answer all day", paragraphs: ["Most small businesses field the same handful of questions - prices, opening hours, availability. A well-scoped assistant on WhatsApp or your website can handle those around the clock and hand anything unusual to a person.", "The trick is to keep it narrow. An assistant that knows your exact policies and prices is more useful than a general one that guesses."] },
+      { heading: "Turn documents into records", paragraphs: ["Invoices, delivery notes and handwritten forms pile up. Modern tools can read them and turn them into structured data your team can actually search, without re-typing every line.", "Start with one document type you handle often, prove it is accurate, then expand."] },
+      { heading: "See your numbers without a report", paragraphs: ["A simple dashboard that refreshes daily does more for decision-making than a monthly PDF nobody reads. Sales, stock and cash in one view, updated automatically.", "The goal is not complexity - it is cutting the delay between something happening and you knowing about it."] }
+    ]
   },
   {
     slug: "school-fees-system-load-shedding",
@@ -371,31 +359,13 @@ export const POSTS: Post[] = [
     date: "2025-12-11",
     author: "Rumbidzai Ncube",
     readTime: "8 min read",
-    cover: hero1,
+    cover: "https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=1600&q=80",
     body: [
-      {
-        heading: "Assume the power will go",
-        paragraphs: [
-          "A school fees system that only works when the electricity is on is a system that fails during the exact weeks it matters most: the start and end of term, when payments spike.",
-          "We design every staff-facing form to save locally first. The entry is safe on the device the instant it is made, whether or not the server can be reached.",
-        ],
-      },
-      {
-        heading: "Sync quietly and never double-count",
-        paragraphs: [
-          "When the connection returns, queued entries push to the server. Each entry carries a unique reference so a payment is recorded exactly once, even if a sync is interrupted and retried.",
-          "Staff never see the complexity — they just see their work reappear, already reconciled.",
-        ],
-      },
-      {
-        heading: "Print and prove",
-        paragraphs: [
-          "Receipts still matter. The system prints a receipt at the moment of payment, so a parent leaves with proof regardless of what happens to the network afterwards.",
-          "Between the local save, the unique reference and the printed receipt, there are three independent records of every payment — which is what lets a bursar trust the system.",
-        ],
-      },
-    ],
-  },
+      { heading: "Assume the power will go", paragraphs: ["A school fees system that only works when the electricity is on is a system that fails during the exact weeks it matters most: the start and end of term, when payments spike.", "We design every staff-facing form to save locally first. The entry is safe on the device the instant it is made, whether or not the server can be reached."] },
+      { heading: "Sync quietly and never double-count", paragraphs: ["When the connection returns, queued entries push to the server. Each entry carries a unique reference so a payment is recorded exactly once, even if a sync is interrupted and retried.", "Staff never see the complexity - they just see their work reappear, already reconciled."] },
+      { heading: "Print and prove", paragraphs: ["Receipts still matter. The system prints a receipt at the moment of payment, so a parent leaves with proof regardless of what happens to the network afterwards.", "Between the local save, the unique reference and the printed receipt, there are three independent records of every payment - which is what lets a bursar trust the system."] }
+    ]
+  }
 ];
 
 export const getPost = (slug: string): Post | undefined => POSTS.find((item) => item.slug === slug);

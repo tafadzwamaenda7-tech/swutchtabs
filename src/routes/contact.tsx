@@ -11,7 +11,6 @@ import {
   MapPin,
   MessageCircle,
   Phone,
-  Sparkles,
 } from "lucide-react";
 import { SERVICES, SITE, whatsappLink } from "@/lib/site";
 import { Reveal, Stagger } from "@/components/site/editorial";
@@ -93,12 +92,36 @@ function Contact() {
   const [sent, setSent] = useState<"whatsapp" | "email" | "copy" | null>(null);
   const [startPoint, setStartPoint] = useState<string>(START_POINTS[0] ?? "I need help defining the scope");
   const [features, setFeatures] = useState<string[]>([]);
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
+  const [company, setCompany] = useState("");
+  const [serviceChoice, setServiceChoice] = useState(preselected);
+  const [timeline, setTimeline] = useState("");
+  const [goal, setGoal] = useState("");
+  const [website, setWebsite] = useState("");
+  const [showDetails, setShowDetails] = useState(Boolean(preselected));
 
   const featureOptions = useMemo(() => {
-    const selected = SERVICES.find((s) => s.title === preselected) ?? SERVICES.find((s) => s.slug === service);
+    const selected = SERVICES.find((s) => s.title === serviceChoice) ?? SERVICES.find((s) => s.slug === service);
     if (selected) return selected.items;
     return ["Website or landing page", "Mobile app", "Payments integration", "Business system", "SEO / marketing", "Training / support"];
-  }, [preselected, service]);
+  }, [serviceChoice, service]);
+
+  const preview = useMemo(() => {
+    return buildBrief({
+      name: name || "Your name",
+      email: email || "your@email.com",
+      phone: phone || "",
+      company: company || "",
+      service: serviceChoice || "Service to be confirmed",
+      timeline: timeline || "Timeline to be confirmed",
+      goal: goal || "Tell us what you want to achieve...",
+      website: website || "",
+      startPoint,
+      features,
+    });
+  }, [name, email, phone, company, serviceChoice, timeline, goal, website, startPoint, features]);
 
   function getValidated() {
     const form = formRef.current;
@@ -127,6 +150,19 @@ function Contact() {
     return r.data;
   }
 
+  function getValidatedOrPreview() {
+    return getValidated() ?? {
+      name: name || "Your name",
+      email: email || "hello@example.com",
+      phone,
+      company,
+      service: serviceChoice || "Not sure yet",
+      timeline: timeline || "Just exploring / not sure yet",
+      goal: goal || "I'd like to discuss a project.",
+      website,
+    };
+  }
+
   async function handleWhatsApp() {
     const data = getValidated();
     if (!data) return false;
@@ -134,6 +170,7 @@ function Contact() {
     window.open(whatsappLink(brief), "_blank", "noopener,noreferrer");
     toast.success("WhatsApp opened with your project brief.");
     setSent("whatsapp");
+    return true;
   }
 
   async function handleEmail() {
@@ -144,6 +181,7 @@ function Contact() {
     window.location.href = `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(brief)}`;
     toast.success("Your email app opened with the brief.");
     setSent("email");
+    return true;
   }
 
   async function handleCopy() {
@@ -154,6 +192,7 @@ function Contact() {
       await navigator.clipboard.writeText(brief);
       toast.success("Project brief copied.");
       setSent("copy");
+      return true;
     } catch {
       toast.error("Could not copy automatically. Please select and copy manually.");
       throw new Error("copy failed");
@@ -270,7 +309,7 @@ function Contact() {
             </div>
 
             <Reveal delay={100} className="lg:col-span-8">
-              <form onSubmit={handleWhatsApp} noValidate className="rounded-3xl border border-black/[0.06] bg-white p-6 shadow-apple md:p-10">
+              <form ref={formRef} noValidate className="rounded-3xl border border-black/[0.06] bg-white p-6 shadow-apple md:p-10">
                 <div className="flex flex-wrap items-start justify-between gap-4">
                   <div>
                     <p className="text-[12px] font-semibold tracking-[0.06em] text-[#0071E3] uppercase">Project brief</p>
@@ -284,117 +323,184 @@ function Contact() {
                 </div>
 
                 {sent && (
-                  <div role="status" className="mt-6 flex items-start gap-3 rounded-2xl border border-[#34C759]/20 bg-[#34C759]/[0.06] px-4 py-4 text-sm text-[#1D1D1F]">
-                    <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-[#34C759]" />
-                    <div>
-                      <p className="font-medium">Your brief is ready.</p>
-                      <p className="mt-1 text-[#6E6E73]">
-                        {sent === "whatsapp" && "WhatsApp opened with your message. If it didn’t open, use the email or copy option below."}
-                        {sent === "email" && "Your email app opened with the brief. If it didn’t open, copy the brief and send it to us."}
-                        {sent === "copy" && "Brief copied. You can paste it into WhatsApp, email, or any message."}
-                      </p>
+                  <div role="status" className="mt-6 rounded-2xl border border-[#34C759]/20 bg-[#34C759]/[0.06] p-5">
+                    <div className="flex items-start gap-3">
+                      <span className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-full bg-[#34C759]/15 text-[#1f7a3a]">
+                        <CheckCircle2 className="size-4" />
+                      </span>
+                      <div className="min-w-0">
+                        <p className="font-medium text-[#1D1D1F]">Your brief is ready.</p>
+                        <p className="mt-1 text-[14px] leading-relaxed text-[#6E6E73]">
+                          {sent === "whatsapp" && "WhatsApp opened with your message. If it didn't open, use email or copy below."}
+                          {sent === "email" && "Your email app opened with the brief. If it didn't open, copy it and send it manually."}
+                          {sent === "copy" && "Brief copied. Paste it into WhatsApp, email, or any message."}
+                        </p>
+                        <div className="mt-4 flex flex-wrap gap-2">
+                          <a href={whatsappLink(preview)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-2 text-[12px] font-medium text-[#1D1D1F] ring-1 ring-black/10 transition-colors hover:bg-[#F5F5F7]">
+                            <MessageCircle className="size-3.5 text-[#25D366]" aria-hidden /> Open WhatsApp
+                          </a>
+                          <a href={`mailto:${SITE.email}?subject=${encodeURIComponent(`Project inquiry - ${serviceChoice || "New project"}`)}&body=${encodeURIComponent(preview)}`} className="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-2 text-[12px] font-medium text-[#1D1D1F] ring-1 ring-black/10 transition-colors hover:bg-[#F5F5F7]">
+                            <Mail className="size-3.5" aria-hidden /> Send email
+                          </a>
+                          <button type="button" onClick={async () => { try { await navigator.clipboard.writeText(preview); toast.success("Project brief copied."); } catch { toast.error("Could not copy automatically."); } }} className="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-2 text-[12px] font-medium text-[#1D1D1F] ring-1 ring-black/10 transition-colors hover:bg-[#F5F5F7]">
+                            <Copy className="size-3.5" aria-hidden /> Copy brief
+                          </button>
+                        </div>
+                        <p className="mt-3 text-[12px] text-[#6E6E73]">We usually reply within 1 business day. On WhatsApp, you can attach screenshots after the message opens.</p>
+                      </div>
                     </div>
                   </div>
                 )}
 
-                <div className="mt-8 grid gap-5 md:grid-cols-2">
-                  <div>
-                    <label htmlFor="name" className={labelCls}>Your name *</label>
-                    <input id="name" name="name" autoComplete="name" className={field} placeholder="Your full name" />
-                    <Err k="name" />
+                <div className="mt-8">
+                  <div className="flex items-center gap-3">
+                    <span className="inline-flex size-7 items-center justify-center rounded-full bg-[#1D1D1F] font-mono text-[11px] font-semibold text-white">01</span>
+                    <p className="text-[13px] font-semibold text-[#1D1D1F]">Your details</p>
                   </div>
-                  <div>
-                    <label htmlFor="company" className={labelCls}>Business / organisation <span className="font-normal text-[#6E6E73]">(optional)</span></label>
-                    <input id="company" name="company" autoComplete="organization" className={field} placeholder="Company name" />
-                  </div>
-                  <div>
-                    <label htmlFor="email" className={labelCls}>Email *</label>
-                    <input id="email" name="email" type="email" autoComplete="email" className={field} placeholder="you@company.co.zw" />
-                    <Err k="email" />
-                  </div>
-                  <div>
-                    <label htmlFor="phone" className={labelCls}>Phone / WhatsApp <span className="font-normal text-[#6E6E73]">(optional)</span></label>
-                    <input id="phone" name="phone" autoComplete="tel" className={field} placeholder="+263 ..." />
-                  </div>
-                  <div>
-                    <label htmlFor="service" className={labelCls}>What do you need? *</label>
-                    <select id="service" name="service" defaultValue={preselected} className={field}>
-                      <option value="">Select a service...</option>
-                      {SERVICES.map((s) => <option key={s.slug} value={s.title}>{s.title}</option>)}
-                      <option value="Not sure yet">Not sure yet</option>
-                    </select>
-                    <Err k="service" />
-                  </div>
-                  <div>
-                    <label htmlFor="timeline" className={labelCls}>Ideal timeline *</label>
-                    <select id="timeline" name="timeline" defaultValue="" className={field}>
-                      <option value="">Select a timeline...</option>
-                      {TIMELINES.map((t) => <option key={t} value={t}>{t}</option>)}
-                    </select>
-                    <Err k="timeline" />
+                  <div className="mt-4 grid gap-5 md:grid-cols-2">
+                    <div>
+                      <label htmlFor="name" className={labelCls}>Your name *</label>
+                      <input id="name" name="name" autoComplete="name" className={field} placeholder="Your full name" value={name} onChange={(e) => setName(e.target.value)} />
+                      <Err k="name" />
+                    </div>
+                    <div>
+                      <label htmlFor="email" className={labelCls}>Email *</label>
+                      <input id="email" name="email" type="email" autoComplete="email" className={field} placeholder="you@company.co.zw" value={email} onChange={(e) => setEmail(e.target.value)} />
+                      <Err k="email" />
+                    </div>
                   </div>
                 </div>
 
-                <div className="mt-5">
-                  <label htmlFor="website" className={labelCls}>Current website / link <span className="font-normal text-[#6E6E73]">(optional)</span></label>
-                  <input id="website" name="website" className={field} placeholder="https://... or social page" />
+                <div className="mt-8 border-t border-black/[0.06] pt-7">
+                  <div className="flex items-center gap-3">
+                    <span className="inline-flex size-7 items-center justify-center rounded-full bg-[#1D1D1F] font-mono text-[11px] font-semibold text-white">02</span>
+                    <p className="text-[13px] font-semibold text-[#1D1D1F]">Project details</p>
+                  </div>
+                  <div className="mt-4 grid gap-5 md:grid-cols-2">
+                    <div>
+                      <label htmlFor="service" className={labelCls}>What do you need? *</label>
+                      <select id="service" name="service" value={serviceChoice} onChange={(e) => setServiceChoice(e.target.value)} className={field}>
+                        <option value="">Select a service...</option>
+                        {SERVICES.map((s) => <option key={s.slug} value={s.title}>{s.title}</option>)}
+                        <option value="Not sure yet">Not sure yet</option>
+                      </select>
+                      <Err k="service" />
+                    </div>
+                    <div>
+                      <label htmlFor="timeline" className={labelCls}>Ideal timeline *</label>
+                      <select id="timeline" name="timeline" value={timeline} onChange={(e) => setTimeline(e.target.value)} className={field}>
+                        <option value="">Select a timeline...</option>
+                        {TIMELINES.map((t) => <option key={t} value={t}>{t}</option>)}
+                      </select>
+                      <Err k="timeline" />
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => setShowDetails((v) => !v)}
+                    className="mt-5 inline-flex items-center gap-2 text-[13px] font-medium text-[#0071E3] transition-colors hover:text-[#005BB5]"
+                    aria-expanded={showDetails}
+                  >
+                    <span className="grid size-5 place-items-center rounded-full border border-[#0071E3]/25 bg-[#0071E3]/[0.06] text-[12px] leading-none">{showDetails ? "?" : "+"}</span>
+                    {showDetails ? "Hide optional details" : "Add more details (optional)"}
+                  </button>
+
+                  {showDetails && (
+                    <div className="mt-5 rounded-2xl border border-black/[0.06] bg-[#FAFAFC] p-5">
+                      <div className="grid gap-5 md:grid-cols-2">
+                        <div>
+                          <label htmlFor="company" className={labelCls}>Business / organisation <span className="font-normal text-[#6E6E73]">(optional)</span></label>
+                          <input id="company" name="company" autoComplete="organization" className={field} placeholder="Company name" value={company} onChange={(e) => setCompany(e.target.value)} />
+                        </div>
+                        <div>
+                          <label htmlFor="phone" className={labelCls}>Phone / WhatsApp <span className="font-normal text-[#6E6E73]">(optional)</span></label>
+                          <input id="phone" name="phone" autoComplete="tel" className={field} placeholder="+263 ..." value={phone} onChange={(e) => setPhone(e.target.value)} />
+                        </div>
+                      </div>
+                      <div className="mt-5">
+                        <label htmlFor="website" className={labelCls}>Current website / link <span className="font-normal text-[#6E6E73]">(optional)</span></label>
+                        <input id="website" name="website" className={field} placeholder="https://... or social page" value={website} onChange={(e) => setWebsite(e.target.value)} />
+                      </div>
+                      <div className="mt-6">
+                        <p className={labelCls}>Where are you starting from?</p>
+                        <div className="flex flex-wrap gap-2">
+                          {START_POINTS.map((p) => (
+                            <button
+                              key={p}
+                              type="button"
+                              onClick={() => setStartPoint(p)}
+                              className={cn(
+                                "rounded-full border px-4 py-2 text-[13px] font-medium transition-all",
+                                startPoint === p
+                                  ? "border-[#0071E3] bg-[#0071E3]/[0.06] text-[#0071E3]"
+                                  : "border-black/[0.1] bg-white text-[#6E6E73] hover:border-black/20 hover:text-[#1D1D1F]",
+                              )}
+                            >
+                              {p}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                      <div className="mt-6">
+                        <p className={labelCls}>What might the project include? <span className="font-normal text-[#6E6E73]">(optional)</span></p>
+                        <div className="flex flex-wrap gap-2">
+                          {featureOptions.map((item) => {
+                            const active = features.includes(item);
+                            return (
+                              <button
+                                key={item}
+                                type="button"
+                                onClick={() => toggleFeature(item)}
+                                className={cn(
+                                  "rounded-full border px-3.5 py-2 text-[12px] font-medium transition-all",
+                                  active
+                                    ? "border-[#1D1D1F] bg-[#1D1D1F] text-white"
+                                    : "border-black/[0.1] bg-white text-[#6E6E73] hover:border-black/20 hover:text-[#1D1D1F]",
+                                )}
+                              >
+                                {item}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    </div>
+                  )}
                 </div>
 
-                <div className="mt-6">
-                  <p className={labelCls}>Where are you starting from?</p>
-                  <div className="flex flex-wrap gap-2">
-                    {START_POINTS.map((p) => (
-                      <button
-                        key={p}
-                        type="button"
-                        onClick={() => setStartPoint(p)}
-                        className={cn(
-                          "rounded-full border px-4 py-2 text-[13px] font-medium transition-all",
-                          startPoint === p
-                            ? "border-[#0071E3] bg-[#0071E3]/[0.06] text-[#0071E3]"
-                            : "border-black/[0.1] bg-white text-[#6E6E73] hover:border-black/20 hover:text-[#1D1D1F]",
-                        )}
-                      >
-                        {p}
-                      </button>
-                    ))}
+                <div className="mt-8 border-t border-black/[0.06] pt-7">
+                  <div className="flex items-center gap-3">
+                    <span className="inline-flex size-7 items-center justify-center rounded-full bg-[#1D1D1F] font-mono text-[11px] font-semibold text-white">03</span>
+                    <p className="text-[13px] font-semibold text-[#1D1D1F]">Your goal</p>
+                  </div>
+                  <div className="mt-4">
+                    <label htmlFor="goal" className={labelCls}>What do you want to achieve? *</label>
+                    <textarea
+                      id="goal"
+                      name="goal"
+                      rows={6}
+                      className={field}
+                      placeholder="Example: We need a new website for our logistics company so customers can request quotes and find us on Google. We also want WhatsApp enquiries and a clean mobile experience."
+                      value={goal}
+                      onChange={(e) => setGoal(e.target.value)}
+                    />
+                    <div className="mt-2 flex items-start justify-between gap-4">
+                      <Err k="goal" />
+                      <p className="ml-auto text-[12px] text-[#6E6E73]">The clearer the goal, the faster we can help.</p>
+                    </div>
                   </div>
                 </div>
 
-                <div className="mt-6">
-                  <p className={labelCls}>What might the project include? <span className="font-normal text-[#6E6E73]">(optional)</span></p>
-                  <div className="flex flex-wrap gap-2">
-                    {featureOptions.map((item) => {
-                      const active = features.includes(item);
-                      return (
-                        <button
-                          key={item}
-                          type="button"
-                          onClick={() => toggleFeature(item)}
-                          className={cn(
-                            "rounded-full border px-3.5 py-2 text-[12px] font-medium transition-all",
-                            active
-                              ? "border-[#1D1D1F] bg-[#1D1D1F] text-white"
-                              : "border-black/[0.1] bg-[#F5F5F7] text-[#6E6E73] hover:border-black/20 hover:text-[#1D1D1F]",
-                          )}
-                        >
-                          {item}
-                        </button>
-                      );
-                    })}
+                <div className="mt-8 rounded-2xl border border-black/[0.06] bg-[#FAFAFC] p-4 md:p-5">
+                  <div className="flex items-center justify-between gap-4">
+                    <div>
+                      <p className="text-[12px] font-semibold tracking-[0.06em] text-[#1D1D1F] uppercase">Brief preview</p>
+                      <p className="mt-1 text-[12px] text-[#6E6E73]">This is what we'll receive when you send.</p>
+                    </div>
+                    <span className="hidden rounded-full bg-white px-2.5 py-1 text-[11px] font-medium text-[#6E6E73] ring-1 ring-black/[0.06] sm:inline-flex">Live preview</span>
                   </div>
-                </div>
-
-                <div className="mt-6">
-                  <label htmlFor="goal" className={labelCls}>What do you want to achieve? *</label>
-                  <textarea
-                    id="goal"
-                    name="goal"
-                    rows={6}
-                    className={field}
-                    placeholder="Example: We need a new website for our logistics company so customers can request quotes and find us on Google. We also want WhatsApp enquiries and a clean mobile experience."
-                  />
-                  <Err k="goal" />
+                  <pre className="mt-4 max-h-56 overflow-auto whitespace-pre-wrap rounded-xl border border-black/[0.06] bg-white p-4 text-[12px] leading-relaxed text-[#1D1D1F]">{preview}</pre>
                 </div>
 
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -440,9 +546,11 @@ function Contact() {
                     className="ring-1 ring-black/10"
                   />
                 </div>
-                <p className="mt-4 text-[12px] leading-relaxed text-[#6E6E73]">
-                  By sending, you’ll share your project details with Swutch Tab so we can respond. No spam, no obligation.
-                </p>
+                <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-[12px] text-[#6E6E73]">
+                  <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="size-3.5 text-[#34C759]" aria-hidden />No spam, no obligation</span>
+                  <span className="inline-flex items-center gap-1.5"><Clock className="size-3.5" aria-hidden />Replies within 1 business day</span>
+                  <span>After WhatsApp opens, you can attach files/screenshots.</span>
+                </div>
               </form>
             </Reveal>
           </div>
@@ -453,9 +561,9 @@ function Contact() {
         <Container>
           <div className="grid gap-5 md:grid-cols-3">
             {[
-              { icon: Sparkles, title: "Not sure what you need?", text: "That’s normal. Pick the closest service and describe your goal — we’ll help you shape the scope." },
+              { icon: MessageCircle, title: "Not sure what you need?", text: "That's normal. Pick the closest service and describe your goal - we'll help you shape the scope." },
               { icon: Clock, title: "Need a quick response?", text: "WhatsApp is the fastest option. We usually reply within one business day." },
-              { icon: CheckCircle2, title: "What you’ll get", text: "A practical next step: clarifying questions, a recommended approach, or a clear project plan." },
+              { icon: CheckCircle2, title: "What you'll get", text: "A practical next step: clarifying questions, a recommended approach, or a clear project plan." },
             ].map((item) => (
               <Reveal key={item.title} className="rounded-2xl border border-black/[0.06] bg-white p-6 shadow-apple">
                 <div className="inline-flex size-10 items-center justify-center rounded-xl bg-[#0071E3]/10 text-[#0071E3]">

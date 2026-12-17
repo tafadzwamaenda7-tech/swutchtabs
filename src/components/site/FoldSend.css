@@ -5,8 +5,9 @@
   justify-content: center;
   max-width: 100%;
   box-sizing: border-box;
-  padding: 0 20px;
+  padding: 0 12px;
   border: 0;
+  background: transparent;
   outline-offset: 3px;
   appearance: none;
   font-family: inherit;
@@ -16,28 +17,88 @@
   user-select: none;
   touch-action: manipulation;
   isolation: isolate;
-  overflow: hidden;
-  transition: transform 180ms ease, opacity 180ms ease, background-color 220ms ease, color 220ms ease, box-shadow 220ms ease;
 }
-.fold-send:focus-visible { outline: 2px solid rgba(0,113,227,0.35); }
-.fold-send:hover:not(:disabled):not([data-busy="true"]) { transform: translateY(-1px); }
-.fold-send:active:not(:disabled):not([data-busy="true"]) { transform: translateY(0) scale(0.985); }
-.fold-send__row { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-width: 0; }
-.fold-send__icon { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; flex-shrink: 0; transition: transform 420ms cubic-bezier(0.22,1,0.36,1), opacity 260ms ease; }
-.fold-send__label { display: block; white-space: nowrap; transition: transform 260ms ease, opacity 220ms ease; }
-.fold-send[data-state="fold"] .fold-send__icon,
-.fold-send[data-state="fly"] .fold-send__icon { transform: translateY(-1px) scale(0.92) rotate(-12deg); }
-.fold-send[data-state="fly"] .fold-send__icon { animation: fold-send-fly 620ms cubic-bezier(0.22,1,0.36,1) forwards; }
-.fold-send[data-state="done"] .fold-send__icon { transform: scale(1); }
-.fold-send[data-state="error"] .fold-send__icon { transform: scale(1); }
-.fold-send[data-state="fold"] .fold-send__label,
-.fold-send[data-state="wait"] .fold-send__label { opacity: 0.82; }
-.fold-send__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.fold-send:focus-visible { outline: 1px solid color-mix(in srgb, currentColor 45%, transparent); }
+.fold-send__surface {
+  position: absolute;
+  height: 100%;
+  max-width: 100%;
+  pointer-events: none;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.06), 0 0 0 1px rgba(0,0,0,0.06);
+  transition: width var(--fold-ms, 320ms) cubic-bezier(0.22,1,0.36,1), border-radius var(--fold-ms, 320ms) cubic-bezier(0.22,1,0.36,1);
+}
+.fold-send__row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  max-width: 100%;
+  pointer-events: none;
+}
+.fold-send__tile {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  perspective: 160px;
+}
+.fold-send__plane {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transform-style: preserve-3d;
+  transition: transform 220ms ease, opacity 220ms ease;
+}
+.fold-send__paper {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.fold-send__trail {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  opacity: 0.6;
+}
+.fold-send__label {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  transition: width var(--fold-ms, 320ms) cubic-bezier(0.22,1,0.36,1), opacity 180ms ease, transform 220ms ease;
+}
+.fold-send__text {
+  display: block;
+  padding-left: 9px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.4;
+}
+.fold-send__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.fold-send__status { animation: fold-send-pop 260ms cubic-bezier(0.22,1,0.36,1); }
+.fold-send__plane.is-waiting { animation: fold-send-wait 1.15s ease-in-out infinite; }
+.fold-send__plane.is-flying { animation: fold-send-fly var(--flight-ms, 570ms) cubic-bezier(0.2,0.8,0.2,1) forwards; }
+@keyframes fold-send-pop { from { transform: scale(0.7); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes fold-send-wait { 0%,100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-2px) rotate(-4deg); } }
 @keyframes fold-send-fly {
-  0% { transform: translate(0,0) scale(0.92) rotate(-10deg); opacity: 1; }
-  35% { transform: translate(10px,-8px) scale(1) rotate(-18deg); opacity: 1; }
-  100% { transform: translate(52px,-34px) scale(0.55) rotate(-34deg); opacity: 0; }
+  0% { transform: translate(0,0) scale(1) rotate(0deg); opacity: 1; }
+  18% { transform: translate(-6px,2px) scale(0.94) rotate(6deg); opacity: 1; }
+  46% { transform: translate(18px,-10px) scale(1.08) rotate(-10deg); opacity: 1; }
+  74% { transform: translate(56px,-38px) scale(0.86) rotate(-24deg); opacity: 0.92; }
+  100% { transform: translate(110px,-90px) scale(0.55) rotate(-42deg); opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .fold-send, .fold-send__icon, .fold-send__label { transition: none !important; animation: none !important; }
+  .fold-send__surface, .fold-send__label, .fold-send__plane, .fold-send__status { transition: none !important; animation: none !important; }
 }

@@ -1,7 +1,7 @@
 export const SITE = {
   name: "Swutch Tab",
   tagline: "Web agency - Harare",
-  email: "swutchtab@gmail.com",
+  email: "tafadzwamaenda7@gmail.com",
   phone: "+263 78 668 2894",
   whatsapp: "263786682894",
   city: "Harare, Zimbabwe",

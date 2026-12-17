@@ -1,12 +1,10 @@
 import { useEffect, useRef, useState } from "react";
-import { CheckCircle2, LoaderCircle, RefreshCcw, Send } from "lucide-react";
-import { cn } from "@/lib/utils";
 import "./FoldSend.css";
 
 type Stage = "ready" | "fold" | "wait" | "fly" | "done" | "error";
 
 type FoldSendProps = {
-  onSend?: () => Promise<void | false> | void | false;
+  onSend?: () => Promise<boolean | void> | boolean | void;
   onSuccess?: () => void;
   onError?: (error: unknown) => void;
   label?: string;
@@ -25,9 +23,17 @@ type FoldSendProps = {
   resetDelay?: number;
   disabled?: boolean;
   className?: string;
-  icon?: "send" | "whatsapp" | "mail" | "copy";
-  type?: "button" | "submit";
 };
+
+const folds = [
+  [
+    "M4 12 Q2 11 4 10.4 L26 3.8 Q29 3 28 6 L21 28 Q20.4 30 19.3 28 L14 18 Q13.8 17.5 13.2 17.2 Z",
+    "M4 11 Q2 10 4 10 L28 9 Q30 9 28 11 L9 23 Q7 24 8 22 L12 16 Q12.5 15 11 14.5 Z",
+    "M4 9 Q2 7 5 7.4 L29 11 Q31 11.4 29 13 L9 27 Q7 28 8 26 L11 16 Q11.2 15.4 10.5 15 Z",
+  ],
+  ["M14 18 L27.5 4.5", "M12 15 L28 10", "M11 15.5 L29 12"],
+  ["M14 18 L14 18 L14 18", "M12 15 L9 22 L15 18", "M11 15.5 L16 22 L17 14.5"],
+];
 
 export default function FoldSend({
   onSend,
@@ -49,10 +55,10 @@ export default function FoldSend({
   resetDelay = 1700,
   disabled = false,
   className = "",
-  icon = "send",
-  type = "button",
 }: FoldSendProps) {
+  const reduce = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
   const [stage, setStage] = useState<Stage>("ready");
+  const [foldStep, setFoldStep] = useState(0);
   const lock = useRef(false);
   const timer = useRef<number | undefined>(undefined);
   const version = useRef(0);
@@ -62,10 +68,27 @@ export default function FoldSend({
     window.clearTimeout(timer.current);
   }, []);
 
+  useEffect(() => {
+    if (stage !== "fold" || reduce) {
+      setFoldStep(stage === "ready" || stage === "done" || stage === "error" ? 0 : 2);
+      return;
+    }
+    setFoldStep(0);
+    const t1 = window.setTimeout(() => setFoldStep(1), Math.max(40, foldDuration * 0.35));
+    const t2 = window.setTimeout(() => setFoldStep(2), Math.max(80, foldDuration * 0.72));
+    return () => {
+      window.clearTimeout(t1);
+      window.clearTimeout(t2);
+    };
+  }, [stage, foldDuration, reduce]);
+
   const pending = stage === "fold" || stage === "wait" || stage === "fly";
   const done = stage === "done";
   const failed = stage === "error";
+  const flying = stage === "fly";
   const text = done ? successLabel : failed ? retryLabel : pending ? pendingLabel : label;
+  const foldMs = reduce ? 0 : Math.max(0, foldDuration);
+  const flightMs = reduce ? 0 : Math.max(0, flightDuration);
 
   const send = () => {
     if (disabled || lock.current) return;
@@ -103,16 +126,16 @@ export default function FoldSend({
         onError?.(error);
         return;
       }
-      if (!flightDuration) {
+      if (!flightMs) {
         finish();
         return;
       }
       setStage("fly");
-      later(flightDuration, finish);
+      later(flightMs, finish);
     };
 
     setStage("fold");
-    later(Math.max(0, foldDuration), () => {
+    later(foldMs, () => {
       folded = true;
       settle();
     });
@@ -139,42 +162,89 @@ export default function FoldSend({
       );
   };
 
-  const Icon =
-    failed ? RefreshCcw :
-    done ? CheckCircle2 :
-    pending ? LoaderCircle :
-    Send;
+  const glyph = Math.round(height * 0.46);
+  const collapsed = pending;
+  const dIndex = stage === "ready" || stage === "done" || stage === "error" ? 0 : stage === "fold" ? foldStep : 2;
 
   return (
     <button
-      type={type}
-      className={cn("fold-send", className)}
+      type="button"
+      className={`fold-send${className ? ` ${className}` : ""}`}
       data-state={stage}
-      data-busy={pending ? "true" : "false"}
       disabled={disabled}
       aria-label={failed ? `Send failed. ${retryLabel}` : text}
       aria-disabled={disabled || pending || done}
       aria-busy={pending}
       onClick={send}
       style={{
-        background: failed ? "transparent" : background,
-        color: failed ? errorColor : done ? "#1D1D1F" : color,
+        color: failed ? errorColor : color,
         width,
         height,
         borderRadius: Math.min(height / 2, radius),
-        fontSize: Math.min(16, Math.max(13, height * 0.3)),
+        fontSize: Math.min(18, Math.max(13, height * 0.295)),
         cursor: disabled ? "not-allowed" : pending ? "progress" : "pointer",
-        opacity: disabled ? 0.55 : 1,
-        boxShadow: failed ? "inset 0 0 0 1px rgba(0,0,0,0.12)" : "0 1px 2px rgba(0,0,0,0.06)",
-        border: failed ? "1px solid rgba(0,0,0,0.12)" : "1px solid transparent",
-        ...(done ? { background: "rgba(52,199,89,0.12)", color: "#1D1D1F", boxShadow: "inset 0 0 0 1px rgba(52,199,89,0.25)" } : {}),
+        opacity: disabled ? 0.5 : 1,
+        ["--fold-ms" as string]: `${foldMs}ms`,
+        ["--flight-ms" as string]: `${flightMs}ms`,
       }}
     >
+      <span
+        aria-hidden="true"
+        className="fold-send__surface"
+        style={{
+          background,
+          width: collapsed ? height + 12 : width,
+          borderRadius: collapsed ? Math.min(height / 2, radius + 4) : Math.min(height / 2, radius),
+        }}
+      />
       <span className="fold-send__row" aria-hidden="true">
-        <span className="fold-send__icon">
-          <Icon className={cn("size-[18px]", pending && "animate-spin")} />
+        <span className="fold-send__tile" style={{ width: glyph, height: glyph }}>
+          {failed || done ? (
+            <svg
+              className="fold-send__paper fold-send__status"
+              viewBox="0 0 32 32"
+              fill="none"
+              stroke={failed ? errorColor : successColor}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth="2.6"
+            >
+              {failed ? (
+                <path d="M5 11 A12 12 0 1 1 5 21 M5 4 V12 H13" />
+              ) : (
+                <path d="M5.5 16 L12.5 23 L26.5 9" />
+              )}
+            </svg>
+          ) : (
+            <>
+              {flying && !reduce && (
+                <svg aria-hidden="true" className="fold-send__trail" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeLinecap="round">
+                  <path d="M-6 17 Q55 14 148 -114" strokeWidth="2" />
+                  <path d="M2 23 Q45 22 103 -42" strokeWidth="1.5" />
+                </svg>
+              )}
+              <span className={`fold-send__plane ${flying ? "is-flying" : ""} ${stage === "wait" ? "is-waiting" : ""}`}>
+                <svg className="fold-send__paper" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="2.15" strokeLinecap="round" strokeLinejoin="round">
+                  {folds.map((states, i) => (
+                    <path
+                      key={i}
+                      d={states[dIndex]}
+                      fill="currentColor"
+                      fillOpacity={i === 2 ? (dIndex > 0 ? 0.29 : 0) : 0}
+                      strokeWidth={i === 2 ? 1.45 : 2.15}
+                      style={{ transition: `d ${foldMs}ms cubic-bezier(0.22,1,0.36,1), fill-opacity ${foldMs}ms ease` }}
+                    />
+                  ))}
+                </svg>
+              </span>
+            </>
+          )}
         </span>
-        <span className="fold-send__label">{text}</span>
+        <span className="fold-send__label" style={{ width: collapsed ? 0 : "auto", opacity: collapsed ? 0 : 1 }}>
+          <span className="fold-send__text" style={{ width: "max-content", maxWidth: Math.max(0, width - glyph - 24) }}>
+            {text}
+          </span>
+        </span>
       </span>
       <span className="fold-send__sr" role="status">
         {pending ? pendingLabel : done ? successLabel : failed ? "Send failed" : ""}
