@@ -1,4 +1,5 @@
 ﻿import { Link, useRouterState } from "@tanstack/react-router";
+import { useState } from "react";
 import { ArrowUpRight, Facebook, Instagram, MessageCircle, Music2 } from "lucide-react";
 import { SERVICES, SITE, whatsappLink } from "@/lib/site";
 import { STUDIO_ASSETS } from "@/lib/content";
@@ -20,32 +21,62 @@ function whatsappMessageForPath(pathname: string) {
 export function WhatsAppButton() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const message = whatsappMessageForPath(pathname);
+  const [open, setOpen] = useState(false);
+
+  const options = [
+    { label: SITE.phone, href: whatsappLink(message) },
+    {
+      label: SITE.phoneSecondary,
+      href: whatsappLink(message, SITE.whatsappSecondary),
+    },
+  ];
 
   return (
-    <>
-      <a
-        href={whatsappLink(message)}
-        target="_blank"
-        rel="noreferrer"
-        aria-label="Chat on WhatsApp"
-        className="fixed bottom-6 right-6 z-50 hidden items-center gap-2 rounded-full bg-[#25D366] px-5 py-3.5 text-sm font-medium text-white shadow-[0_8px_24px_rgba(37,211,102,0.35)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(37,211,102,0.45)] md:inline-flex"
+    <div className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-50 md:bottom-6 md:right-6">
+      {open && (
+        <div
+          role="menu"
+          aria-label="Choose a WhatsApp number"
+          className="absolute bottom-full right-0 mb-3 w-[min(18rem,calc(100vw-2rem))] rounded-2xl border border-black/[0.08] bg-white p-2 shadow-[0_12px_40px_rgba(0,0,0,0.18)]"
+        >
+          {options.map((option) => (
+            <a
+              key={option.href}
+              href={option.href}
+              target="_blank"
+              rel="noreferrer"
+              role="menuitem"
+              onClick={() => setOpen(false)}
+              className="flex items-center gap-3 rounded-xl px-3 py-3 text-[14px] font-medium text-[#1D1D1F] transition-colors hover:bg-[#F5F5F7]"
+            >
+              <MessageCircle className="size-4 text-[#25D366]" aria-hidden />
+              <span>WhatsApp {option.label}</span>
+            </a>
+          ))}
+        </div>
+      )}
+
+      <button
+        type="button"
+        onClick={() => setOpen((current) => !current)}
+        aria-label="Choose a WhatsApp number"
+        aria-expanded={open}
+        className="hidden items-center gap-2 rounded-full bg-[#25D366] px-5 py-3.5 text-sm font-medium text-white shadow-[0_8px_24px_rgba(37,211,102,0.35)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(37,211,102,0.45)] md:inline-flex"
       >
         <MessageCircle className="size-4" aria-hidden />
         <span>Chat with us</span>
-      </a>
+      </button>
 
-      <div className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-50 md:hidden">
-        <a
-          href={whatsappLink(message)}
-          target="_blank"
-          rel="noreferrer"
-          aria-label="Chat on WhatsApp"
-          className="grid size-14 place-items-center rounded-full bg-[#25D366] text-white shadow-[0_10px_28px_rgba(37,211,102,0.38)] transition-transform duration-200 active:scale-95"
-        >
-          <MessageCircle className="size-6" aria-hidden />
-        </a>
-      </div>
-    </>
+      <button
+        type="button"
+        onClick={() => setOpen((current) => !current)}
+        aria-label="Choose a WhatsApp number"
+        aria-expanded={open}
+        className="grid size-14 place-items-center rounded-full bg-[#25D366] text-white shadow-[0_10px_28px_rgba(37,211,102,0.38)] transition-transform duration-200 active:scale-95 md:hidden"
+      >
+        <MessageCircle className="size-6" aria-hidden />
+      </button>
+    </div>
   );
 }
 
@@ -193,6 +224,13 @@ export function Footer() {
                     {SITE.phone}
                   </a>
                   <span className="size-1 rounded-full bg-black/20" aria-hidden />
+                  <a
+                    href={`tel:${SITE.phoneSecondary.replace(/\s/g, "")}`}
+                    className="transition-colors hover:text-[#1D1D1F]"
+                  >
+                    {SITE.phoneSecondary}
+                  </a>
+                  <span className="size-1 rounded-full bg-black/20" aria-hidden />
                   <span>{SITE.city}</span>
                 </div>
               </div>
@@ -242,6 +280,17 @@ export function Footer() {
                         className="block text-[14px] text-[#6E6E73] transition-colors hover:text-[#1D1D1F]"
                       >
                         WhatsApp
+                      </a>
+                      <a
+                        href={whatsappLink(
+                          `Hi ${SITE.name}, I'd like to discuss a project.`,
+                          SITE.whatsappSecondary,
+                        )}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="block text-[14px] text-[#6E6E73] transition-colors hover:text-[#1D1D1F]"
+                      >
+                        WhatsApp 2
                       </a>
                       <a
                         href={`mailto:${SITE.email}`}

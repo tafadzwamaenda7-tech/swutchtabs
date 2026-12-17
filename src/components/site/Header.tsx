@@ -57,13 +57,8 @@ export function Header() {
               <span className="inline-flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#F5F5F7] ring-1 ring-black/[0.06]">
                 <img src="/swutchtabs.jpg" alt="" width={32} height={32} className="size-full object-cover" />
               </span>
-              <span className="flex items-center gap-2 leading-none">
-                <span className="font-display text-[14px] font-semibold tracking-[-0.01em] text-[#1D1D1F]">
-                  {SITE.name}
-                </span>
-                <span className="hidden text-[11px] font-medium text-[#6E6E73] sm:inline">
-                  ·? Harare
-                </span>
+              <span className="font-display text-[14px] font-semibold tracking-[-0.01em] text-[#1D1D1F]">
+                {SITE.name}
               </span>
             </Link>
 
@@ -180,6 +175,13 @@ export function Header() {
               <span className="size-1 rounded-full bg-black/20" aria-hidden />
               <a href={`tel:${SITE.phone.replace(/\s/g, "")}`} className="hover:text-[#1D1D1F]">
                 {SITE.phone}
+              </a>
+              <span className="size-1 rounded-full bg-black/20" aria-hidden />
+              <a
+                href={`tel:${SITE.phoneSecondary.replace(/\s/g, "")}`}
+                className="hover:text-[#1D1D1F]"
+              >
+                {SITE.phoneSecondary}
               </a>
             </div>
           </div>

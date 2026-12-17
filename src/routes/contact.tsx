@@ -278,8 +278,25 @@ function Contact() {
                 <div className="mt-4 space-y-4">
                   {[
                     { icon: MessageCircle, label: "WhatsApp", value: "Chat on WhatsApp", href: whatsappLink(`Hi ${SITE.name}, I'd like to discuss a project.`), external: true },
+                    {
+                      icon: MessageCircle,
+                      label: "WhatsApp 2",
+                      value: SITE.phoneSecondary,
+                      href: whatsappLink(
+                        `Hi ${SITE.name}, I'd like to discuss a project.`,
+                        SITE.whatsappSecondary,
+                      ),
+                      external: true,
+                    },
                     { icon: Mail, label: "Email", value: SITE.email, href: `mailto:${SITE.email}`, external: false },
                     { icon: Phone, label: "Phone", value: SITE.phone, href: `tel:${SITE.phone.replace(/\s/g, "")}`, external: false },
+                    {
+                      icon: Phone,
+                      label: "Phone 2",
+                      value: SITE.phoneSecondary,
+                      href: `tel:${SITE.phoneSecondary.replace(/\s/g, "")}`,
+                      external: false,
+                    },
                     { icon: MapPin, label: "Location", value: `${SITE.city} (hybrid, worldwide delivery)`, href: null, external: false },
                   ].map((row) => (
                     <div key={row.label} className="flex items-start gap-3">

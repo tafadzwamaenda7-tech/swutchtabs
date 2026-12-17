@@ -59,7 +59,12 @@ const PROCESS = [
 ] as const;
 
 const TESTIMONIALS = [
-  { quote: "Swutch Tab transformed our online presence completely. Professional, fast, and very easy to work with.", name: "Anesu", company: "Tiendeshi" },
+  {
+    quote:
+      "Swutch Tab transformed our online presence completely. Professional, fast, and very easy to work with.",
+    name: "Anesu",
+    company: "tiendesei",
+  },
   { quote: "Finally a developer who understands local business needs. Our sales enquiries tripled within a month.", name: "Farai N.", company: "Hipvalley" },
   { quote: "Our new website looks better than companies 10x our size. Worth every cent.", name: "Mandla", company: "TravelAfrica" },
   { quote: "They don't just build software — they understand the business problem first.", name: "Rudo C.", company: "Tucky" },

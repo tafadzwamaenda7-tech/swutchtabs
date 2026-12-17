@@ -3,7 +3,9 @@ export const SITE = {
   tagline: "Web agency - Harare",
   email: "tafadzwamaenda7@gmail.com",
   phone: "+263 78 668 2894",
+  phoneSecondary: "0775 139 016",
   whatsapp: "263786682894",
+  whatsappSecondary: "263775139016",
   city: "Harare, Zimbabwe",
 };
 
@@ -112,6 +114,6 @@ export const SERVICES: Service[] = [
 
 export const getService = (slug: string) => SERVICES.find((s) => s.slug === slug);
 
-export function whatsappLink(message: string) {
-  return `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(message)}`;
+export function whatsappLink(message: string, number = SITE.whatsapp) {
+  return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
 }
