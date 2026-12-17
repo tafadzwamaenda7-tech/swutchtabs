@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { STUDIO_ASSETS } from "@/lib/content";
 import { cn } from "@/lib/utils";
 import { CTALink, Meta, Reveal } from "@/components/site/editorial";
@@ -33,14 +33,16 @@ export function Section({
   className,
   id,
   as: Tag = "section",
+  style,
 }: {
   children: ReactNode;
   className?: string;
   id?: string;
   as?: "section" | "div" | "article";
+  style?: CSSProperties;
 }) {
   return (
-    <Tag id={id} className={cn("relative", className)}>
+    <Tag id={id} style={style} className={cn("relative", className)}>
       {children}
     </Tag>
   );
@@ -139,10 +141,16 @@ export type PageHeaderProps = {
   lede?: string;
   crumbs?: Crumb[];
   meta?: ReactNode;
-  actions?: ReactNode;
+  actions?: ReactNode | null;
   aside?: ReactNode;
   image?: string;
   backgroundImage?: string;
+  backgroundVideo?: string;
+  backgroundVideoClassName?: string;
+  layout?: "default" | "split";
+  mediaVideo?: string;
+  mediaPoster?: string;
+  mediaClassName?: string;
 };
 
 export function PageHeader({
@@ -156,6 +164,12 @@ export function PageHeader({
   aside,
   image,
   backgroundImage,
+  backgroundVideo,
+  backgroundVideoClassName,
+  layout = "default",
+  mediaVideo,
+  mediaPoster,
+  mediaClassName,
 }: PageHeaderProps) {
   const heroBg = backgroundImage ?? image ?? STUDIO_ASSETS.studio;
 
@@ -179,30 +193,159 @@ export function PageHeader({
         </CTALink>
       </>
     );
+  const resolvedActions = actions === null ? null : (actions ?? defaultActions);
 
   const isCompact = variant === "legal";
   const isCentered = false;
+  const isSplit = layout === "split" && !!mediaVideo;
+
+  if (isSplit) {
+    return (
+      <Section className="mx-auto max-w-[1440px] px-3 pt-3 sm:px-5 sm:pt-4">
+        <div className="relative isolate overflow-hidden rounded-[28px] bg-[#0B0D12] text-white shadow-apple md:rounded-[36px]">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0 -z-10"
+          >
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_50%_35%,rgba(255,255,255,0.08),transparent_70%)]" />
+            <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent" />
+          </div>
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0 rounded-[inherit] ring-1 ring-inset ring-white/10"
+          />
+
+          <div className="relative z-10 grid min-h-[520px] gap-8 px-6 py-8 md:px-10 md:py-10 lg:min-h-[640px] lg:grid-cols-12 lg:gap-8 lg:px-14 lg:py-12">
+            {/* Left: header */}
+            <div className="order-1 flex flex-col justify-between lg:col-span-4">
+              {(crumbs || eyebrow) ? (
+                <div className="flex flex-wrap items-center gap-3">
+                  {crumbs ? <Breadcrumbs items={crumbs} tone="dark" /> : null}
+                  {eyebrow ? <span className="pill-eyebrow-dark">{eyebrow}</span> : null}
+                </div>
+              ) : null}
+
+              <div className="mt-10 lg:mt-0 lg:pb-2">
+                <Reveal>
+                  <h1 className="max-w-[8.5ch] font-display text-[clamp(2.8rem,5.8vw,5rem)] font-semibold leading-[0.94] tracking-[-0.05em] text-white">
+                    {title}
+                  </h1>
+                </Reveal>
+                {lede ? (
+                  <Reveal delay={60}>
+                    <p className="mt-6 max-w-[32ch] text-[15px] leading-relaxed text-white/62 md:text-[16px]">
+                      {lede}
+                    </p>
+                  </Reveal>
+                ) : null}
+              </div>
+            </div>
+
+            {/* Center: video */}
+            <div className="order-2 flex items-end justify-center lg:col-span-4">
+              <Reveal delay={80} className="w-full max-w-[440px]">
+                <div className="relative overflow-hidden rounded-[26px] bg-[#14161B] ring-1 ring-white/10 shadow-[0_30px_100px_rgba(0,0,0,0.5)]">
+                  <div className="aspect-[4/5] md:aspect-[4/5] lg:aspect-[10/13]">
+                    <video
+                      autoPlay
+                      muted
+                      loop
+                      playsInline
+                      preload="auto"
+                      poster={mediaPoster ?? heroBg}
+                      aria-label={typeof title === "string" ? title : "Hero video"}
+                      className={cn("size-full object-cover", mediaClassName ?? "object-center")}
+                    >
+                      <source src={mediaVideo} type="video/mp4" />
+                    </video>
+                  </div>
+                  <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent" />
+                  <div aria-hidden className="pointer-events-none absolute inset-0 rounded-[26px] ring-1 ring-inset ring-white/10" />
+                </div>
+              </Reveal>
+            </div>
+
+            {/* Right: CTA / actions */}
+            <div className="order-3 flex flex-col justify-end lg:col-span-4">
+              <Reveal delay={120} className="lg:ml-auto lg:max-w-[320px] lg:pb-2">
+                <p className="text-[15px] leading-relaxed text-white/68">
+                  Websites, apps, AI assistants, and support. Built to work in the real world.
+                </p>
+                {resolvedActions ? (
+                  <div className="mt-8 flex flex-wrap items-center gap-3.5 lg:flex-col lg:items-start">
+                    {resolvedActions}
+                  </div>
+                ) : null}
+                <div className="mt-8 flex items-center gap-3 text-[13px] text-white/45">
+                  <span className="inline-block size-1.5 rounded-full bg-[#25D366]" aria-hidden />
+                  <span>Replies within one business day</span>
+                </div>
+              </Reveal>
+            </div>
+          </div>
+        </div>
+      </Section>
+    );
+  }
 
   return (
     <Section className="mx-auto max-w-[1440px] px-3 pt-3 sm:px-5 sm:pt-4">
       <div
         className={cn(
-          "relative isolate flex flex-col justify-end overflow-hidden rounded-[28px] bg-[#0B0D12] px-6 py-12 text-white shadow-apple md:rounded-[36px] md:px-12 md:py-16 lg:px-16",
+          "relative isolate flex flex-col justify-end overflow-hidden rounded-[28px] px-6 py-12 text-white shadow-apple md:rounded-[36px] md:px-12 md:py-16 lg:px-16",
+          backgroundVideo ? "bg-[#0B0D12]" : "bg-[#0B0D12]",
           isCompact ? "min-h-[380px] md:min-h-[430px]" : "min-h-[440px] md:min-h-[500px]",
+          backgroundVideo && !isCompact && "min-h-[500px] md:min-h-[580px] lg:min-h-[640px]",
         )}
       >
+        {backgroundVideo ? (
+          <video
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            aria-hidden="true"
+            className={cn(
+              "absolute inset-0 -z-20 size-full motion-reduce:hidden",
+              backgroundVideoClassName ?? "object-cover object-center",
+            )}
+          >
+            <source src={backgroundVideo} type="video/mp4" />
+          </video>
+        ) : null}
         <img
           src={heroBg}
           alt=""
-          className="absolute inset-0 -z-20 size-full scale-[1.02] object-cover object-center"
+          aria-hidden={!!backgroundVideo}
+          className={cn(
+            "absolute inset-0 size-full object-cover object-center",
+            backgroundVideo ? "-z-30 scale-100 motion-reduce:block hidden" : "-z-20 scale-[1.02]",
+          )}
+        />
+        {!backgroundVideo ? null : (
+          <img
+            src={heroBg}
+            alt=""
+            aria-hidden
+            className="absolute inset-0 -z-30 hidden size-full object-cover object-center motion-reduce:block"
+          />
+        )}
+        <div
+          aria-hidden
+          className={cn(
+            "absolute inset-0 -z-10",
+            backgroundVideo
+              ? "bg-gradient-to-t from-[#0B0D12]/60 via-[#0B0D12]/10 to-transparent lg:hidden"
+              : "bg-gradient-to-tr from-[#0B0D12]/95 via-[#0B0D12]/76 to-[#0B0D12]/42",
+          )}
         />
         <div
           aria-hidden
-          className="absolute inset-0 -z-10 bg-gradient-to-tr from-[#0B0D12]/95 via-[#0B0D12]/76 to-[#0B0D12]/42"
-        />
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 -z-10 rounded-[inherit] ring-1 ring-inset ring-white/12"
+          className={cn(
+            "pointer-events-none absolute inset-0 -z-10 rounded-[inherit] ring-1 ring-inset",
+            backgroundVideo ? "ring-white/10 lg:ring-white/0" : "ring-white/12",
+          )}
         />
 
         <div className={cn("relative z-10 w-full", isCentered && "mx-auto max-w-3xl text-center")}>
@@ -234,11 +377,13 @@ export function PageHeader({
                 </Reveal>
               ) : null}
 
-              <Reveal delay={100}>
-                <div className="mt-8 flex flex-wrap items-center gap-3.5">
-                  {actions ?? defaultActions}
-                </div>
-              </Reveal>
+              {resolvedActions ? (
+                <Reveal delay={100}>
+                  <div className="mt-8 flex flex-wrap items-center gap-3.5">
+                    {resolvedActions}
+                  </div>
+                </Reveal>
+              ) : null}
             </div>
 
             {aside ? (

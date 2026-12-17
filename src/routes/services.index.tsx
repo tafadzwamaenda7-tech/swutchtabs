@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { SERVICES } from "@/lib/site";
 import { STUDIO_ASSETS } from "@/lib/content";
 import { pageHead } from "@/lib/seo";
@@ -10,8 +10,8 @@ import { Container, PageHeader, Section } from "@/components/site/page";
 export const Route = createFileRoute("/services/")({
   head: () =>
     pageHead({
-      title: "Services — Swutch Tab",
-      description: "Websites, apps, design, SEO, training, AI, IT support and business systems.",
+      title: "Services - Swutch Tab",
+      description: "Websites, apps, design, SEO, training, AI, hosting, IT support and business systems.",
       path: "/services",
       image: STUDIO_ASSETS.systems,
     }),
@@ -22,12 +22,12 @@ const GROUPS = [
   {
     key: "build" as const,
     label: "Build & Train",
-    copy: "Custom websites, mobile apps, AI systems, and business software — combined with practical digital skills training for your team.",
+    copy: "Custom websites, mobile apps, AI assistants, and business software - built clearly, then backed by practical training your team can actually use.",
   },
   {
     key: "run" as const,
     label: "Run & Support",
-    copy: "Virtual assistants, IT helpdesk, managed operations, and ongoing technical support to keep your business running smoothly.",
+    copy: "Hosting, domain and business email setup, website care, IT support, and managed systems - the reliable foundation that keeps your business running.",
   },
 ];
 
@@ -36,18 +36,20 @@ function Services() {
     <>
       <PageHeader
         variant="editorial"
-        eyebrow="Services"
-        title="Everything we offer."
-        lede="Two sides of the same coin: build the product cleanly, then keep it running. Senior-led delivery from Harare for businesses across Zimbabwe."
-        crumbs={[{ label: "Home", to: "/" }, { label: "Services" }]}
+        title="One team. Every service."
+        lede="Build cleanly. Run reliably. Senior-led delivery across Zimbabwe."
         backgroundImage={STUDIO_ASSETS.systems}
+        layout="split"
+        mediaVideo="/services-hero.mp4"
+        mediaPoster={STUDIO_ASSETS.systems}
+        mediaClassName="object-cover object-center"
         actions={
           <>
             <CTALink to="/contact" variant="hero" arrow>
-              Request a Quote
+              Start a project
             </CTALink>
             <CTALink to="/engagement" variant="glass" arrow>
-              How we work
+              How it works
             </CTALink>
           </>
         }
@@ -105,6 +107,48 @@ function Services() {
           </Section>
         );
       })}
+
+      <Section className="py-12 md:py-20">
+        <Container>
+          <Reveal className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+            <div>
+              <span className="pill-eyebrow">Launch foundations</span>
+              <h2 className="mt-5 font-display text-[clamp(2rem,4vw,3.1rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-[#1D1D1F]">
+                The details that make it dependable.
+              </h2>
+              <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-[#6E6E73]">
+                Good work needs solid foundations: the practical setup that keeps it secure, reachable, and easy to manage.
+              </p>
+            </div>
+          </Reveal>
+
+          <Stagger className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+            {[
+              ["Domain & DNS", "Proper domain connection and DNS records so your website and email point to the right place."],
+              ["SSL & deployment", "Secure HTTPS setup, launch checks, and a clean go-live process."],
+              ["Business email", "Professional addresses on your domain, configured for day-to-day business use."],
+              ["Care & handover", "Backups, walkthroughs, access clarity, and support when you need it."],
+            ].map(([title, text], i) => (
+              <Reveal key={title} className="rounded-2xl border border-black/[0.06] bg-white p-6 shadow-apple">
+                <span className="inline-flex rounded-full bg-[#F5F5F7] px-2.5 py-1 font-mono text-[11px] font-medium text-[#6E6E73]">0{i + 1}</span>
+                <h3 className="mt-5 font-display text-[1.25rem] font-semibold tracking-[-0.02em] text-[#1D1D1F]">{title}</h3>
+                <p className="mt-2 text-[14px] leading-relaxed text-[#6E6E73]">{text}</p>
+              </Reveal>
+            ))}
+          </Stagger>
+
+          <Reveal delay={80} className="mt-8 flex flex-wrap items-center gap-3 rounded-2xl border border-black/[0.06] bg-[#F5F5F7]/70 px-5 py-4">
+            <CheckCircle2 className="size-4 text-[#0071E3]" aria-hidden />
+            <p className="text-[14px] text-[#6E6E73]">
+              Not sure which service fits?{" "}
+              <Link to="/contact" search={{ service: "Not sure yet" }} className="font-medium text-[#0071E3] hover:text-[#005BB5]">
+                Share the goal
+              </Link>{" "}
+              for a clear recommendation.
+            </p>
+          </Reveal>
+        </Container>
+      </Section>
 
       <CtaBand />
     </>

@@ -62,7 +62,7 @@ export function Header() {
                   {SITE.name}
                 </span>
                 <span className="hidden text-[11px] font-medium text-[#6E6E73] sm:inline">
-                  · Harare
+                  ·? Harare
                 </span>
               </span>
             </Link>

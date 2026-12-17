@@ -55,7 +55,7 @@ const PROCESS = [
   ["03", "Design", "Wireframes and mockups shared early — two revision rounds included."],
   ["04", "Build", "Short, visible iterations with a live staging link from week one."],
   ["05", "Launch", "Deployment, SSL, DNS, analytics — full QA before go-live."],
-  ["06", "Support", "Recorded walkthrough, documentation, and ongoing monthly care."],
+  ["06", "Support", "Recorded walkthrough, documentation, hosting/email care, and ongoing support."],
 ] as const;
 
 const TESTIMONIALS = [
@@ -66,10 +66,10 @@ const TESTIMONIALS = [
 ];
 
 const FAQS = [
-  ["How long does a typical project take?", "Timeline depends on scope and complexity. Most websites take 2–4 weeks, while larger apps and systems are planned in clear milestones."],
-  ["What payment methods do you accept?", "EcoCash, Paynow, bank transfer, USD, and ZWG."],
-  ["Do you offer support after launch?", "Every project includes a post-launch support window. We also offer ongoing managed support."],
-  ["What if I'm not satisfied?", "We work iteratively with staging links and check-ins throughout, so you see progress early and feedback is built in."],
+  ["How long does a typical project take?", "Timeline depends on scope and complexity. Most websites take 2-4 weeks, while larger apps and systems are planned in clear milestones."],
+  ["Do you set up domain, hosting, and business email?", "Yes. We can handle domain/DNS, hosting, SSL, deployment and professional business email setup so everything works together properly."],
+  ["Can you build a WhatsApp chatbot or AI assistant?", "Yes. We build practical WhatsApp/website assistants for FAQs, lead capture and quote intake, with human handover when a person needs to step in."],
+  ["Do you offer support after launch?", "Yes. Every project includes a post-launch support window, and we also offer ongoing maintenance, updates and technical support."],
 ];
 
 function Hero() {
@@ -103,7 +103,7 @@ function Hero() {
           </div>
           <Reveal delay={120} className="lg:col-span-4">
             <p className="max-w-md text-[1.0625rem] leading-relaxed text-white/80">
-              Senior-led engineering from Harare. Custom websites, mobile apps, and business systems built for local payments and real-world networks.
+              Senior-led engineering from Harare. Websites, apps, AI assistants, and business systems - built for local payments, real-world networks, and reliable day-to-day use.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3.5">
               <CTALink to="/work" variant="hero" arrow>
@@ -120,8 +120,8 @@ function Hero() {
       <div className="mt-5 grid gap-4 md:grid-cols-3">
         {[
           ["Senior-Led Team", "Experienced engineers directly on every build from discovery to launch."],
-          ["Built for Zimbabwe", "EcoCash, Paynow, USD/ZWG ledgers, and low-data mobile performance."],
-          ["Long-Term Support", "Walkthroughs, documentation, and managed monthly engineering care."],
+          ["Built for Zimbabwe", "EcoCash, Paynow, USD/ZWG ledgers, WhatsApp flows, and low-data performance."],
+          ["Launch & Support", "Domain, hosting, email, walkthroughs, and dependable support after go-live."],
         ].map(([title, text]) => (
           <div
             key={title}
@@ -191,9 +191,15 @@ function Stats() {
   ];
   return (
     <section className="mx-auto max-w-[1440px] px-3 sm:px-5">
-      <div className="overflow-hidden rounded-[28px] bg-[#0B0D12] text-white shadow-apple md:rounded-[36px]">
+      <div
+        className="overflow-hidden rounded-[28px] bg-[#0B0D12] bg-cover bg-center text-white shadow-apple md:rounded-[36px]"
+        style={{
+          backgroundImage:
+            "url('/tanaka-malote-V3VKKSayZP0-unsplash%20%281%29.jpg')",
+        }}
+      >
         <div className="grid lg:grid-cols-12">
-          <div className="border-b border-white/10 px-6 py-10 md:px-12 md:py-14 lg:col-span-4 lg:border-b-0 lg:border-r">
+          <div className="border-b border-white/10 px-6 py-10 [text-shadow:0_1px_24px_rgba(0,0,0,0.45)] md:px-12 md:py-14 lg:col-span-4 lg:border-b-0 lg:border-r">
             <Reveal>
               <span className="pill-eyebrow-dark">Why teams trust us</span>
               <h2 className="mt-5 font-display text-[clamp(2rem,4vw,3.2rem)] font-semibold leading-[1.05] tracking-[-0.035em] text-white">
@@ -212,7 +218,7 @@ function Stats() {
           <div className="px-6 py-8 md:px-10 md:py-10 lg:col-span-8">
             <div className="grid gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-2">
               {stats.map((s, i) => (
-                <Reveal key={s.label} delay={i * 60} className="bg-[#0B0D12] p-6 md:p-7">
+                <Reveal key={s.label} delay={i * 60} className="p-6 [text-shadow:0_1px_24px_rgba(0,0,0,0.45)] md:p-7">
                   <div className="flex items-start justify-between gap-4">
                     <p className="font-display text-[2.75rem] font-semibold leading-none tracking-[-0.03em] text-white tabular-nums md:text-[3.5rem]">
                       {s.value}
@@ -267,7 +273,7 @@ function TwoSides() {
                 Build &amp; Train
               </h3>
               <p className="mt-4 max-w-md text-[15px] leading-relaxed text-[#6E6E73]">
-                Custom websites, mobile apps, AI systems, and business software — paired with practical digital skills workshops for your team.
+                Custom websites, mobile apps, WhatsApp/AI assistants, and business software - paired with practical digital skills workshops for your team.
               </p>
             </div>
             <div className="mt-8 pt-6 border-t border-black/[0.06]">
@@ -287,7 +293,7 @@ function TwoSides() {
                 Run &amp; Support
               </h3>
               <p className="mt-4 max-w-md text-[15px] leading-relaxed text-white/72">
-                Virtual assistants, IT helpdesk, managed operations, and ongoing technical support to keep your systems reliable every week.
+                Domain, hosting and business email setup, website care, IT support, and managed operations - the practical foundation that keeps your systems reliable.
               </p>
             </div>
             <div className="mt-8 pt-6 border-t border-white/12">
@@ -313,7 +319,7 @@ function ServicesSection() {
           </Reveal>
           <Reveal delay={60}>
             <CTALink to="/services" variant="outline" arrow>
-              Explore all 8 services
+              Explore all services
             </CTALink>
           </Reveal>
         </div>

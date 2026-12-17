@@ -52,7 +52,10 @@ const FAQS: [string, string][] = [
 function Engagement() {
   return (
     <>
-      <Section className="relative isolate overflow-hidden bg-foreground py-24 text-background md:py-36">
+      <Section
+        className="relative isolate overflow-hidden bg-[#0B0D12] bg-cover bg-center py-24 text-background [text-shadow:0_1px_30px_rgba(0,0,0,0.4)] md:py-36"
+        style={{ backgroundImage: "url('/STARTUPS.png')" }}
+      >
         <div
           aria-hidden
           className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent"

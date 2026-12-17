@@ -1,5 +1,5 @@
 ﻿import { Link, useRouterState } from "@tanstack/react-router";
-import { ArrowUpRight, MessageCircle } from "lucide-react";
+import { ArrowUpRight, Facebook, Instagram, MessageCircle, Music2 } from "lucide-react";
 import { SERVICES, SITE, whatsappLink } from "@/lib/site";
 import { STUDIO_ASSETS } from "@/lib/content";
 import { Reveal } from "@/components/site/editorial";
@@ -126,6 +126,24 @@ const STUDIO_LINKS = [
   ["Contact", "/contact"],
 ] as const;
 
+const SOCIAL_LINKS = [
+  {
+    label: "Facebook",
+    href: "https://www.facebook.com/profile.php?id=61597419132731",
+    Icon: Facebook,
+  },
+  {
+    label: "Instagram",
+    href: "https://www.instagram.com/swutchtabs_orignal/",
+    Icon: Instagram,
+  },
+  {
+    label: "TikTok",
+    href: "https://www.tiktok.com/@swutchtabs_orginal?is_from_webapp=1&sender_device=pc",
+    Icon: Music2,
+  },
+] as const;
+
 export function Footer() {
   return (
     <footer className="border-t border-black/[0.06] bg-[#F5F5F7] text-[#1D1D1F]">
@@ -231,6 +249,21 @@ export function Footer() {
                       >
                         Email
                       </a>
+                    </div>
+                    <div className="mt-5 flex items-center gap-3">
+                      {SOCIAL_LINKS.map(({ label, href, Icon }) => (
+                        <a
+                          key={label}
+                          href={href}
+                          target="_blank"
+                          rel="noreferrer"
+                          aria-label={`Follow SWUTCHTABS on ${label}`}
+                          title={label}
+                          className="inline-flex size-10 items-center justify-center rounded-full border border-black/[0.08] bg-white text-[#6E6E73] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0071E3]/30 hover:bg-[#0071E3] hover:text-white"
+                        >
+                          <Icon className="size-4" aria-hidden />
+                        </a>
+                      ))}
                     </div>
                     <p className="mt-8 max-w-[22rem] text-[13px] leading-relaxed text-[#6E6E73]">
                       Built in Zimbabwe.

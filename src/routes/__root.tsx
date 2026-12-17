@@ -16,6 +16,8 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Header } from "@/components/site/Header";
 import { Footer, WhatsAppButton } from "@/components/site/Footer";
 import { Preloader } from "@/components/site/Preloader";
+import { CookieConsent } from "@/components/site/CookieConsent";
+import { VideoAdsCarousel } from "@/components/site/VideoAdsCarousel";
 import { Toaster } from "@/components/ui/sonner";
 
 function NotFoundComponent() {
@@ -141,11 +143,13 @@ function RootComponent() {
         <div key={pathname} className="animate-page-in">
           <Outlet />
         </div>
+        <VideoAdsCarousel />
       </main>
       <Footer />
       <aside aria-label="Quick contact">
         <WhatsAppButton />
       </aside>
+      <CookieConsent />
       <Toaster richColors position="top-center" />
     </QueryClientProvider>
   );

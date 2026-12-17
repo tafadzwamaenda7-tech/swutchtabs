@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { z } from "zod";
 import { toast } from "sonner";
 import {
@@ -25,9 +25,9 @@ export const Route = createFileRoute("/contact")({
   }),
   head: () =>
     pageHead({
-      title: "Contact — Swutch Tab",
+      title: "Contact - Swutch Tab",
       description:
-        "Start a project with Swutch Tab. Share your brief, chat on WhatsApp, or email us — we reply within one business day.",
+        "Start a project with Swutch Tab. Share your brief, chat on WhatsApp, or email us - we reply within one business day.",
       path: "/contact",
     }),
   component: Contact,
@@ -56,6 +56,7 @@ const TIMELINES = [
 const START_POINTS = [
   "I have a clear idea",
   "I have an existing website/app to improve",
+  "I need domain, hosting or business email setup",
   "I need help defining the scope",
 ];
 
@@ -85,12 +86,12 @@ function buildBrief(data: FormDataShape & { startPoint: string; features: string
 
 function Contact() {
   const { service } = Route.useSearch();
-  const preselected = SERVICES.find((s) => s.slug === service)?.title ?? "";
+  const preselected = SERVICES.find((s) => s.slug === service)?.title - "";
   const formRef = useRef<HTMLFormElement>(null);
 
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [sent, setSent] = useState<"whatsapp" | "email" | "copy" | null>(null);
-  const [startPoint, setStartPoint] = useState<string>(START_POINTS[0] ?? "I need help defining the scope");
+  const [startPoint, setStartPoint] = useState<string>(START_POINTS[0] - "I have a clear idea");
   const [features, setFeatures] = useState<string[]>([]);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -102,8 +103,15 @@ function Contact() {
   const [website, setWebsite] = useState("");
   const [showDetails, setShowDetails] = useState(Boolean(preselected));
 
+  // Keep the service selection in sync when arriving from a service page.
+  useEffect(() => {
+    if (!preselected) return;
+    setServiceChoice(preselected);
+    setShowDetails(true);
+  }, [preselected]);
+
   const featureOptions = useMemo(() => {
-    const selected = SERVICES.find((s) => s.title === serviceChoice) ?? SERVICES.find((s) => s.slug === service);
+    const selected = SERVICES.find((s) => s.title === serviceChoice) - SERVICES.find((s) => s.slug === service);
     if (selected) return selected.items;
     return ["Website or landing page", "Mobile app", "Payments integration", "Business system", "SEO / marketing", "Training / support"];
   }, [serviceChoice, service]);
@@ -128,14 +136,14 @@ function Contact() {
     if (!form) return null;
     const fd = new FormData(form);
     const data = {
-      name: String(fd.get("name") ?? ""),
-      email: String(fd.get("email") ?? ""),
-      phone: String(fd.get("phone") ?? ""),
-      company: String(fd.get("company") ?? ""),
-      service: String(fd.get("service") ?? ""),
-      timeline: String(fd.get("timeline") ?? ""),
-      goal: String(fd.get("goal") ?? ""),
-      website: String(fd.get("website") ?? ""),
+      name: String(fd.get("name") - ""),
+      email: String(fd.get("email") - ""),
+      phone: String(fd.get("phone") - ""),
+      company: String(fd.get("company") - ""),
+      service: String(fd.get("service") - ""),
+      timeline: String(fd.get("timeline") - ""),
+      goal: String(fd.get("goal") - ""),
+      website: String(fd.get("website") - ""),
     };
     const r = schema.safeParse(data);
     if (!r.success) {
@@ -151,7 +159,7 @@ function Contact() {
   }
 
   function getValidatedOrPreview() {
-    return getValidated() ?? {
+    return getValidated() - {
       name: name || "Your name",
       email: email || "hello@example.com",
       phone,
@@ -210,8 +218,8 @@ function Contact() {
     <>
       <PageHeader
         eyebrow="Contact"
-        title="Let’s plan your next build."
-        lede="Share a few details and we’ll come back with a clear next step. No commitment — just a practical conversation."
+        title="Let's plan your next build."
+        lede="Share a few details and get a clear next step. No commitment, just a practical conversation."
         crumbs={[{ label: "Home", to: "/" }, { label: "Contact" }]}
         actions={
           <>
@@ -243,15 +251,15 @@ function Contact() {
                   Simple from the first message.
                 </h2>
                 <p className="mt-4 text-[15px] leading-relaxed text-[#6E6E73]">
-                  You don’t need a perfect brief. Send what you know and we’ll help shape the rest.
+                  No perfect brief needed. Send what you know and the rest can be shaped from there.
                 </p>
               </Reveal>
 
               <Stagger className="mt-8 space-y-4">
                 {[
-                  ["1", "Share your goal", "Tell us what you’re building, who it’s for, and what success looks like."],
-                  ["2", "We map the next step", "We review your brief and recommend the right scope, timeline, and approach."],
-                  ["3", "You get a clear plan", "We follow up with practical questions or a written proposal — no pressure."],
+                  ["1", "Share the goal", "What is being built, who it is for, and what success looks like."],
+                  ["2", "Get the next step", "The brief is reviewed and the right scope, timeline, and approach are recommended."],
+                  ["3", "Leave with a plan", "Expect practical follow-up questions or a written proposal. No pressure."],
                 ].map(([n, title, text]) => (
                   <div key={n} className="rounded-2xl border border-black/[0.06] bg-white p-5 shadow-apple">
                     <div className="flex items-start gap-4">
@@ -294,7 +302,7 @@ function Contact() {
               <Reveal delay={120} className="mt-6 rounded-2xl border border-[#0071E3]/15 bg-[#0071E3]/[0.04] p-6">
                 <p className="font-display text-[1rem] font-semibold text-[#1D1D1F]">Prefer a quick message?</p>
                 <p className="mt-2 text-[14px] leading-relaxed text-[#6E6E73]">
-                  WhatsApp is fastest. You can also just send “Hi” and we’ll guide you from there.
+                  WhatsApp is fastest. A simple "Hi" is enough to get started.
                 </p>
                 <a
                   href={whatsappLink(`Hi ${SITE.name}, I'd like to discuss a project.`)}
@@ -313,8 +321,8 @@ function Contact() {
                 <div className="flex flex-wrap items-start justify-between gap-4">
                   <div>
                     <p className="text-[12px] font-semibold tracking-[0.06em] text-[#0071E3] uppercase">Project brief</p>
-                    <h2 className="mt-3 font-display text-[2rem] font-semibold leading-[1.1] tracking-[-0.03em] text-[#1D1D1F]">Tell us what you need.</h2>
-                    <p className="mt-2 text-[15px] leading-relaxed text-[#6E6E73]">The more context you share, the faster we can recommend the right next step.</p>
+                    <h2 className="mt-3 font-display text-[2rem] font-semibold leading-[1.1] tracking-[-0.03em] text-[#1D1D1F]">Tell us about the project.</h2>
+                    <p className="mt-2 text-[15px] leading-relaxed text-[#6E6E73]">A little context helps define the right next step faster.</p>
                   </div>
                   <div className="inline-flex items-center gap-2 rounded-full bg-[#F5F5F7] px-3 py-1.5 text-[12px] font-medium text-[#6E6E73]">
                     <Clock className="size-3.5" aria-hidden />
@@ -346,7 +354,7 @@ function Contact() {
                             <Copy className="size-3.5" aria-hidden /> Copy brief
                           </button>
                         </div>
-                        <p className="mt-3 text-[12px] text-[#6E6E73]">We usually reply within 1 business day. On WhatsApp, you can attach screenshots after the message opens.</p>
+                        <p className="mt-3 text-[12px] text-[#6E6E73]">Replies usually land within 1 business day. On WhatsApp, you can attach screenshots after the message opens.</p>
                       </div>
                     </div>
                   </div>
@@ -496,7 +504,7 @@ function Contact() {
                   <div className="flex items-center justify-between gap-4">
                     <div>
                       <p className="text-[12px] font-semibold tracking-[0.06em] text-[#1D1D1F] uppercase">Brief preview</p>
-                      <p className="mt-1 text-[12px] text-[#6E6E73]">This is what we'll receive when you send.</p>
+                      <p className="mt-1 text-[12px] text-[#6E6E73]">This is the message that will be sent.</p>
                     </div>
                     <span className="hidden rounded-full bg-white px-2.5 py-1 text-[11px] font-medium text-[#6E6E73] ring-1 ring-black/[0.06] sm:inline-flex">Live preview</span>
                   </div>
@@ -547,7 +555,7 @@ function Contact() {
                   />
                 </div>
                 <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-[12px] text-[#6E6E73]">
-                  <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="size-3.5 text-[#34C759]" aria-hidden />No spam, no obligation</span>
+                  <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="size-3.5 text-[#34C759]" aria-hidden />No spam. No obligation.</span>
                   <span className="inline-flex items-center gap-1.5"><Clock className="size-3.5" aria-hidden />Replies within 1 business day</span>
                   <span>After WhatsApp opens, you can attach files/screenshots.</span>
                 </div>
