@@ -1,10 +1,24 @@
 ﻿import { Link, useRouterState } from "@tanstack/react-router";
 import { useState } from "react";
-import { ArrowUpRight, Facebook, Instagram, MessageCircle, Music2 } from "lucide-react";
+import { ArrowUpRight, Facebook, Instagram, MessageCircle } from "lucide-react";
 import { SERVICES, SITE, whatsappLink } from "@/lib/site";
 import { STUDIO_ASSETS } from "@/lib/content";
 import { Reveal } from "@/components/site/editorial";
 
+
+function TikTokIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+      focusable="false"
+      className={className}
+    >
+      <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.3 0 .59.04.88.1V9.01a6.33 6.33 0 0 0-.88-.06 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.75a4.85 4.85 0 0 1-1.02-.06z" />
+    </svg>
+  );
+}
 function whatsappMessageForPath(pathname: string) {
   if (pathname.startsWith("/services/")) {
     const slug = pathname.split("/").filter(Boolean)[1];
@@ -171,7 +185,7 @@ const SOCIAL_LINKS = [
   {
     label: "TikTok",
     href: "https://www.tiktok.com/@swutchtabs_orginal?is_from_webapp=1&sender_device=pc",
-    Icon: Music2,
+    Icon: TikTokIcon,
   },
 ] as const;
 

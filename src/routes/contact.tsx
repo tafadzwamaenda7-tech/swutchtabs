@@ -86,12 +86,12 @@ function buildBrief(data: FormDataShape & { startPoint: string; features: string
 
 function Contact() {
   const { service } = Route.useSearch();
-  const preselected = SERVICES.find((s) => s.slug === service)?.title - "";
+  const preselected = SERVICES.find((s) => s.slug === service)?.title ?? "";
   const formRef = useRef<HTMLFormElement>(null);
 
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [sent, setSent] = useState<"whatsapp" | "email" | "copy" | null>(null);
-  const [startPoint, setStartPoint] = useState<string>(START_POINTS[0] - "I have a clear idea");
+  const [startPoint, setStartPoint] = useState<string>(START_POINTS[0] ?? "I have a clear idea");
   const [features, setFeatures] = useState<string[]>([]);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -111,7 +111,7 @@ function Contact() {
   }, [preselected]);
 
   const featureOptions = useMemo(() => {
-    const selected = SERVICES.find((s) => s.title === serviceChoice) - SERVICES.find((s) => s.slug === service);
+    const selected = SERVICES.find((s) => s.title === serviceChoice) ?? SERVICES.find((s) => s.slug === service);
     if (selected) return selected.items;
     return ["Website or landing page", "Mobile app", "Payments integration", "Business system", "SEO / marketing", "Training / support"];
   }, [serviceChoice, service]);
@@ -136,14 +136,14 @@ function Contact() {
     if (!form) return null;
     const fd = new FormData(form);
     const data = {
-      name: String(fd.get("name") - ""),
-      email: String(fd.get("email") - ""),
-      phone: String(fd.get("phone") - ""),
-      company: String(fd.get("company") - ""),
-      service: String(fd.get("service") - ""),
-      timeline: String(fd.get("timeline") - ""),
-      goal: String(fd.get("goal") - ""),
-      website: String(fd.get("website") - ""),
+      name: String(fd.get("name") ?? ""),
+      email: String(fd.get("email") ?? ""),
+      phone: String(fd.get("phone") ?? ""),
+      company: String(fd.get("company") ?? ""),
+      service: String(fd.get("service") ?? ""),
+      timeline: String(fd.get("timeline") ?? ""),
+      goal: String(fd.get("goal") ?? ""),
+      website: String(fd.get("website") ?? ""),
     };
     const r = schema.safeParse(data);
     if (!r.success) {
@@ -159,7 +159,7 @@ function Contact() {
   }
 
   function getValidatedOrPreview() {
-    return getValidated() - {
+    return getValidated() ?? {
       name: name || "Your name",
       email: email || "hello@example.com",
       phone,

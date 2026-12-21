@@ -95,7 +95,7 @@ export const SERVICES: Service[] = [
     title: "Operations & Support",
     short: "IT helpdesk, website care, and managed technical support.",
     intro:
-      "Keep the lights on without hiring a full IT department. We handle website care, troubleshooting, device and account support, and day-to-day technical help on a clear, reliable basis.",
+      "Keep the lights on without hiring a full IT department. Practical website care, troubleshooting, device and account support, and day-to-day technical help on a clear, reliable basis.",
     group: "run",
     items: ["Website maintenance & updates", "IT helpdesk & troubleshooting", "Email & account support", "Device setup & security basics"],
     outcomes: ["Fast, practical response", "One point of contact", "Fewer technical disruptions"],

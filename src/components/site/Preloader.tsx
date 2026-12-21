@@ -1,9 +1,151 @@
-import type { ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 
 const PRELOADER_CSS = "#st-pre{--ink:#050505;position:fixed;inset:0;z-index:2147483647;overflow:hidden;\n  background:radial-gradient(circle at 50% 42%,#fafafa 0,#e9e9e9 45%,#dcdcdc 100%);\n  display:none;flex-direction:column;align-items:center;justify-content:center;gap:clamp(28px,5vh,44px);\n  font:500 11px/1 system-ui,-apple-system,\"Segoe UI\",sans-serif;color:var(--ink);\n  animation:st-failsafe 0s 4s forwards}\n#st-pre .st-stage{position:relative}\n#st-pre .st-guides{position:absolute;left:50%;top:50%;width:250%;height:250%;transform:translate(-50%,-50%);\n  stroke:rgba(0,0,0,.16);stroke-width:1;\n  -webkit-mask:radial-gradient(closest-side,#000 40%,transparent);mask:radial-gradient(closest-side,#000 40%,transparent)}\n#st-pre .st-guides *{vector-effect:non-scaling-stroke;opacity:0;animation:st-in 1.2s ease forwards}\n#st-pre .st-ui{width:clamp(120px,22vmin,200px)}\n#st-pre .st-mark,#st-pre .st-word,#st-pre .st-ui,#st-pre .st-guides{transition:opacity .35s}\n#st-pre.st-out .st-word,#st-pre.st-out .st-ui,#st-pre.st-out .st-guides{opacity:0}\n#st-pre.st-out{pointer-events:none}\n#st-pre svg{display:block;overflow:visible;fill:none}\n#st-pre .st-mark{position:relative;width:clamp(170px,32vmin,290px);height:auto;transition:none;animation:st-rise 1.4s cubic-bezier(.16,1,.3,1) both}\n#st-pre .st-word{width:clamp(190px,40vmin,340px);height:auto;stroke:var(--ink);stroke-width:14;stroke-linejoin:round}\n#st-pre .st-draw{stroke-dasharray:1;stroke-dashoffset:1;animation:st-draw 1.1s cubic-bezier(.65,0,.35,1) forwards}\n#st-pre .st-l{stroke-dasharray:1 2;stroke-dashoffset:1.01;animation:st-draw .55s ease-out calc(.8s + var(--i)*.07s) forwards}\n#st-pre .st-ln{stroke-dasharray:1 2;stroke-dashoffset:1.01;animation:st-draw .9s cubic-bezier(.65,0,.35,1) forwards}\n#st-pre .st-wedge{opacity:0;animation:st-in .7s .9s ease forwards}\n#st-pre .st-fold{transform-origin:72px 297px;transform:scale(0);animation:st-pop .8s .6s cubic-bezier(.2,.8,.2,1) forwards}\n#st-pre .st-tab{opacity:0;animation:st-tab 2.4s 1.4s cubic-bezier(.7,0,.3,1) infinite}\n#st-pre .st-bar{height:1px;background:rgba(0,0,0,.14);overflow:hidden}\n#st-pre .st-bar i{display:block;height:100%;background:var(--ink);transform-origin:left;transform:scaleX(0)}\n#st-pre .st-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}\n@keyframes st-in{to{opacity:1}}\n@keyframes st-rise{from{transform:scale(.9);opacity:0}to{transform:none;opacity:1}}\n@keyframes st-draw{to{stroke-dashoffset:0}}\n@keyframes st-pop{to{transform:scale(1)}}\n@keyframes st-tab{0%{opacity:1;transform:translate(-170px,100px)}22%,72%{opacity:1;transform:none}94%,100%{opacity:1;transform:translate(-170px,100px)}}\n@keyframes st-failsafe{to{visibility:hidden}}\n@media (prefers-reduced-motion:reduce){\n  #st-pre{transition:opacity .4s}\n  #st-pre.st-out{opacity:0}\n  #st-pre *{animation:none!important;stroke-dasharray:none!important;clip-path:none!important;transform:none;opacity:1!important}\n  #st-pre .st-bar i{transform:scaleX(0)}\n}";
-const PRELOADER_SCRIPT = "(function () {\n  var MIN_MS = 900;\n  var MAX_MS = 2800;\n  var SEEN_KEY = 'st-seen';\n\n  var el = document.getElementById('st-pre');\n  if (!el) return;\n  try {\n    if (window.localStorage.getItem(SEEN_KEY)) { el.remove(); return; }\n    window.localStorage.setItem(SEEN_KEY, '1');\n  } catch (e) {\n    try {\n      if (window.sessionStorage.getItem(SEEN_KEY)) { el.remove(); return; }\n      window.sessionStorage.setItem(SEEN_KEY, '1');\n    } catch (e2) {}\n  }\n  el.style.display = 'flex';\n\n  var bar = el.querySelector('.st-bar i');\n  var mark = el.querySelector('.st-mark');\n  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;\n  var root = document.documentElement, oldOverflow = root.style.overflow;\n  var start = performance.now(), loaded = document.readyState === 'complete', p = 0, done = false;\n\n  root.style.overflow = 'hidden';\n  window.addEventListener('load', function () { loaded = true; });\n\n  function cleanup() {\n    root.style.overflow = oldOverflow;\n    if (el && el.parentNode) el.remove();\n  }\n\n  function portal() {\n    if (!mark || typeof mark.getScreenCTM !== 'function') { cleanup(); return; }\n    mark.style.animation = 'none';\n    var box = mark.getBoundingClientRect();\n    var m = mark.getScreenCTM();\n    if (!m) { cleanup(); return; }\n    var pts = [[72, 297], [870, 297], [870, 1185]].map(function (q) {\n      return [m.a * q[0] + m.e, m.d * q[1] + m.f];\n    });\n    var side = [1, 2, 0].map(function (i, k) {\n      var a = pts[i], b = pts[[2, 0, 1][k]];\n      return Math.hypot(a[0] - b[0], a[1] - b[1]);\n    });\n    var sum = side[0] + side[1] + side[2];\n    var cx = (side[0] * pts[0][0] + side[1] * pts[1][0] + side[2] * pts[2][0]) / sum;\n    var cy = (side[0] * pts[0][1] + side[1] * pts[1][1] + side[2] * pts[2][1]) / sum;\n    var w = window.innerWidth, h = window.innerHeight;\n    var inradius = (pts[1][0] - pts[0][0]) * (pts[2][1] - pts[1][1]) / sum;\n    var max = Math.hypot(w, h) / Math.max(inradius, 1) * 1.2;\n    var T = 900, t0 = performance.now();\n\n    mark.style.transformOrigin = (cx - box.left) + 'px ' + (cy - box.top) + 'px';\n    el.classList.add('st-out');\n    window.dispatchEvent(new Event('st:ready'));\n\n    (function fly(now) {\n      var t = Math.min(1, Math.max(0, (now - t0) / T));\n      var e = t < .5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2;\n      var z = Math.pow(max, e);\n      var open = Math.min(1, t / .25);\n      var hole = pts.map(function (q) {\n        return (cx + (q[0] - cx) * z * open) + 'px ' + (cy + (q[1] - cy) * z * open) + 'px';\n      });\n      el.style.clipPath = 'polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,' +\n        hole.concat(hole[0]).join(',') + ',0 0)';\n      mark.style.transform = 'scale(' + z + ')';\n      if (t > .55) mark.style.opacity = String(Math.max(0, 1 - (t - .55) / .25));\n      if (t < 1) requestAnimationFrame(fly); else cleanup();\n    })(t0);\n  }\n\n  function finish() {\n    if (done) return;\n    done = true;\n    if (bar) bar.style.transform = 'scaleX(1)';\n    setTimeout(function () {\n      if (!calm) return portal();\n      el.classList.add('st-out');\n      window.dispatchEvent(new Event('st:ready'));\n      setTimeout(cleanup, 350);\n    }, 120);\n  }\n\n  (function tick() {\n    if (done) return;\n    var t = performance.now() - start;\n    // Time-based progress so lazy/offscreen assets never stall the preloader.\n    var target = Math.min(1, t / MIN_MS);\n    if (loaded) target = 1;\n    p += (target - p) * 0.18;\n    if (bar) bar.style.transform = 'scaleX(' + Math.min(1, p) + ')';\n    if (t >= MIN_MS && (loaded || p > 0.985)) finish(); else requestAnimationFrame(tick);\n  })();\n\n  setTimeout(finish, MAX_MS);\n})();";
+
+function runPreloader() {
+  if (typeof window === "undefined") return;
+  const MIN_MS = 900;
+  const MAX_MS = 2800;
+  const SEEN_KEY = "st-preloader-v2";
+
+  const node = document.getElementById("st-pre") as HTMLDivElement | null;
+  if (!node || node.dataset["ran"] === "1") return;
+
+  let seen = false;
+  try {
+    seen = window.sessionStorage.getItem(SEEN_KEY) === "1";
+  } catch {
+    // Storage unavailable: show once for this page load.
+  }
+  if (seen) {
+    node.remove();
+    return;
+  }
+  try {
+    window.sessionStorage.setItem(SEEN_KEY, "1");
+  } catch {
+    // ignore
+  }
+
+  const el = node;
+  el.dataset["ran"] = "1";
+  el.style.display = "flex";
+
+  const bar = el.querySelector(".st-bar i") as HTMLElement | null;
+  const mark = el.querySelector(".st-mark") as SVGGraphicsElement | null;
+  const calm =
+    !!window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const root = document.documentElement;
+  const oldOverflow = root.style.overflow;
+  const start = performance.now();
+  let loaded = document.readyState === "complete";
+  let p = 0;
+  let done = false;
+
+  root.style.overflow = "hidden";
+  const onLoad = () => {
+    loaded = true;
+  };
+  window.addEventListener("load", onLoad);
+
+  function cleanup() {
+    root.style.overflow = oldOverflow;
+    window.removeEventListener("load", onLoad);
+    if (el?.parentNode) el.remove();
+  }
+
+  function portal() {
+    if (!mark || typeof mark.getScreenCTM !== "function") {
+      cleanup();
+      return;
+    }
+    mark.style.animation = "none";
+    const box = mark.getBoundingClientRect();
+    const m = mark.getScreenCTM();
+    if (!m) {
+      cleanup();
+      return;
+    }
+    const pts = (
+      [
+        [72, 297],
+        [870, 297],
+        [870, 1185],
+      ] as const
+    ).map((q) => [m.a * q[0] + m.e, m.d * q[1] + m.f] as [number, number]);
+    const p0 = pts[0]!;
+    const p1 = pts[1]!;
+    const p2 = pts[2]!;
+    const side = [
+      Math.hypot(p1[0] - p2[0], p1[1] - p2[1]),
+      Math.hypot(p2[0] - p0[0], p2[1] - p0[1]),
+      Math.hypot(p0[0] - p1[0], p0[1] - p1[1]),
+    ] as const;
+    const sum = side[0] + side[1] + side[2];
+    const cx = (side[0] * p0[0] + side[1] * p1[0] + side[2] * p2[0]) / sum;
+    const cy = (side[0] * p0[1] + side[1] * p1[1] + side[2] * p2[1]) / sum;
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    const inradius = ((p1[0] - p0[0]) * (p2[1] - p1[1])) / sum;
+    const max = (Math.hypot(w, h) / Math.max(inradius, 1)) * 1.2;
+    const T = 900;
+    const t0 = performance.now();
+
+    mark.style.transformOrigin = `${cx - box.left}px ${cy - box.top}px`;
+    el.classList.add("st-out");
+    window.dispatchEvent(new Event("st:ready"));
+
+    (function fly(now: number) {
+      const t = Math.min(1, Math.max(0, (now - t0) / T));
+      const e = t < 0.5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2;
+      const z = Math.pow(max, e);
+      const open = Math.min(1, t / 0.25);
+      const hole = pts.map(
+        (q) => `${cx + (q[0] - cx) * z * open}px ${cy + (q[1] - cy) * z * open}px`,
+      );
+      el.style.clipPath =
+        "polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0," +
+        [...hole, hole[0]!].join(",") +
+        ",0 0)";
+      mark.style.transform = `scale(${z})`;
+      if (t > 0.55) mark.style.opacity = String(Math.max(0, 1 - (t - 0.55) / 0.25));
+      if (t < 1) requestAnimationFrame(fly);
+      else cleanup();
+    })(t0);
+  }
+
+  function finish() {
+    if (done) return;
+    done = true;
+    if (bar) bar.style.transform = "scaleX(1)";
+    window.setTimeout(() => {
+      if (!calm) return portal();
+      el!.classList.add("st-out");
+      window.dispatchEvent(new Event("st:ready"));
+      window.setTimeout(cleanup, 350);
+    }, 120);
+  }
+
+  (function tick() {
+    if (done) return;
+    const t = performance.now() - start;
+    // Time-based progress so lazy/offscreen assets never stall the preloader.
+    let target = Math.min(1, t / MIN_MS);
+    if (loaded) target = 1;
+    p += (target - p) * 0.18;
+    if (bar) bar.style.transform = `scaleX(${Math.min(1, p)})`;
+    if (t >= MIN_MS && (loaded || p > 0.985)) finish();
+    else requestAnimationFrame(tick);
+  })();
+
+  window.setTimeout(finish, MAX_MS);
+}
 
 export function Preloader(): ReactNode {
+  useEffect(() => {
+    runPreloader();
+  }, []);
+
   return (
     <>
       <style dangerouslySetInnerHTML={{ __html: PRELOADER_CSS }} />
@@ -190,8 +332,9 @@ export function Preloader(): ReactNode {
           <div className="st-bar"><i /></div>
         </div>
       </div>
-      <noscript><style dangerouslySetInnerHTML={{ __html: "#st-pre{display:none}" }} /></noscript>
-      <script dangerouslySetInnerHTML={{ __html: PRELOADER_SCRIPT }} />
+      <noscript>
+        <style dangerouslySetInnerHTML={{ __html: "#st-pre{display:none !important}" }} />
+      </noscript>
     </>
   );
 }

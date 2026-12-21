@@ -117,7 +117,7 @@ function Services() {
                 The details that make it dependable.
               </h2>
               <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-[#6E6E73]">
-                Good work needs solid foundations: the practical setup that keeps it secure, reachable, and easy to manage.
+                The setup that keeps everything secure, reachable, and easy to manage.
               </p>
             </div>
           </Reveal>

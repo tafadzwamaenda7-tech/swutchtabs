@@ -67,7 +67,7 @@ const SERVICE_FAQS: Record<string, [string, string][]> = {
   ],
   "hosting-email": [
     ["Can business email run on the domain?", "Yes. Professional mailboxes like info@ and names@ can be set up on your domain."],
-    ["Can you move us from another host?", "Yes. Migrations are planned carefully to reduce downtime and protect email, DNS, and website data."],
+    ["Can an existing host be migrated?", "Yes. Migrations are planned carefully to reduce downtime and protect email, DNS, and website data."],
     ["Will ownership and access be clear?", "That is part of the job: clear ownership, access, and documentation."],
   ],
   operations: [
@@ -78,7 +78,7 @@ const SERVICE_FAQS: Record<string, [string, string][]> = {
   "business-systems": [
     ["Can this replace spreadsheets?", "Often yes. Start with the process causing the most manual work, then expand once it is working well."],
     ["Will it work with USD and ZWG records?", "Yes. Where needed, systems can handle local multi-currency realities clearly."],
-    ["Can we start small?", "Yes. A focused system that solves one real problem beats a big system nobody uses."],
+    ["Can it start small?", "Yes. A focused system that solves one real problem beats a big system nobody uses."],
   ],
 };
 
@@ -102,7 +102,7 @@ export const Route = createFileRoute("/services/$slug")({
       title: `${s.title} — Swutch Tab`,
       description: s.short,
       path: `/services/${s.slug}`,
-      image: SERVICE_IMAGES[s.slug] - STUDIO_ASSETS.systems,
+      image: SERVICE_IMAGES[s.slug] ?? STUDIO_ASSETS.systems,
     });
   },
   notFoundComponent: () => (
@@ -132,10 +132,10 @@ export const Route = createFileRoute("/services/$slug")({
 function ServicePage() {
   const { service: s } = Route.useLoaderData();
   const others = SERVICES.filter((o) => o.slug !== s.slug);
-  const coverImage = SERVICE_IMAGES[s.slug] - STUDIO_ASSETS.systems;
+  const coverImage = SERVICE_IMAGES[s.slug] ?? STUDIO_ASSETS.systems;
   const [activeTab, setActiveTab] = useState<"deliverables" | "outcomes">("deliverables");
-  const fit = SERVICE_FIT[s.slug] - ["Businesses that need a clear, practical next step", "Teams that value reliable delivery and support", "Organisations serving Zimbabwean customers"];
-  const faqs = SERVICE_FAQS[s.slug] - [];
+  const fit = SERVICE_FIT[s.slug] ?? ["Businesses that need a clear, practical next step", "Teams that value reliable delivery and support", "Organisations serving Zimbabwean customers"];
+  const faqs = SERVICE_FAQS[s.slug] ?? [];
 
   return (
     <>
