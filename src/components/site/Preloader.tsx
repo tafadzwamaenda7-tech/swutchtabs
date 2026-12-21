@@ -1,30 +1,23 @@
 import { useEffect, type ReactNode } from "react";
 
-const PRELOADER_CSS = "#st-pre{--ink:#050505;position:fixed;inset:0;z-index:2147483647;overflow:hidden;\n  background:radial-gradient(circle at 50% 42%,#fafafa 0,#e9e9e9 45%,#dcdcdc 100%);\n  display:none;flex-direction:column;align-items:center;justify-content:center;gap:clamp(28px,5vh,44px);\n  font:500 11px/1 system-ui,-apple-system,\"Segoe UI\",sans-serif;color:var(--ink);\n  animation:st-failsafe 0s 4s forwards}\n#st-pre .st-stage{position:relative}\n#st-pre .st-guides{position:absolute;left:50%;top:50%;width:250%;height:250%;transform:translate(-50%,-50%);\n  stroke:rgba(0,0,0,.16);stroke-width:1;\n  -webkit-mask:radial-gradient(closest-side,#000 40%,transparent);mask:radial-gradient(closest-side,#000 40%,transparent)}\n#st-pre .st-guides *{vector-effect:non-scaling-stroke;opacity:0;animation:st-in 1.2s ease forwards}\n#st-pre .st-ui{width:clamp(120px,22vmin,200px)}\n#st-pre .st-mark,#st-pre .st-word,#st-pre .st-ui,#st-pre .st-guides{transition:opacity .35s}\n#st-pre.st-out .st-word,#st-pre.st-out .st-ui,#st-pre.st-out .st-guides{opacity:0}\n#st-pre.st-out{pointer-events:none}\n#st-pre svg{display:block;overflow:visible;fill:none}\n#st-pre .st-mark{position:relative;width:clamp(170px,32vmin,290px);height:auto;transition:none;animation:st-rise 1.4s cubic-bezier(.16,1,.3,1) both}\n#st-pre .st-word{width:clamp(190px,40vmin,340px);height:auto;stroke:var(--ink);stroke-width:14;stroke-linejoin:round}\n#st-pre .st-draw{stroke-dasharray:1;stroke-dashoffset:1;animation:st-draw 1.1s cubic-bezier(.65,0,.35,1) forwards}\n#st-pre .st-l{stroke-dasharray:1 2;stroke-dashoffset:1.01;animation:st-draw .55s ease-out calc(.8s + var(--i)*.07s) forwards}\n#st-pre .st-ln{stroke-dasharray:1 2;stroke-dashoffset:1.01;animation:st-draw .9s cubic-bezier(.65,0,.35,1) forwards}\n#st-pre .st-wedge{opacity:0;animation:st-in .7s .9s ease forwards}\n#st-pre .st-fold{transform-origin:72px 297px;transform:scale(0);animation:st-pop .8s .6s cubic-bezier(.2,.8,.2,1) forwards}\n#st-pre .st-tab{opacity:0;animation:st-tab 2.4s 1.4s cubic-bezier(.7,0,.3,1) infinite}\n#st-pre .st-bar{height:1px;background:rgba(0,0,0,.14);overflow:hidden}\n#st-pre .st-bar i{display:block;height:100%;background:var(--ink);transform-origin:left;transform:scaleX(0)}\n#st-pre .st-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}\n@keyframes st-in{to{opacity:1}}\n@keyframes st-rise{from{transform:scale(.9);opacity:0}to{transform:none;opacity:1}}\n@keyframes st-draw{to{stroke-dashoffset:0}}\n@keyframes st-pop{to{transform:scale(1)}}\n@keyframes st-tab{0%{opacity:1;transform:translate(-170px,100px)}22%,72%{opacity:1;transform:none}94%,100%{opacity:1;transform:translate(-170px,100px)}}\n@keyframes st-failsafe{to{visibility:hidden}}\n@media (prefers-reduced-motion:reduce){\n  #st-pre{transition:opacity .4s}\n  #st-pre.st-out{opacity:0}\n  #st-pre *{animation:none!important;stroke-dasharray:none!important;clip-path:none!important;transform:none;opacity:1!important}\n  #st-pre .st-bar i{transform:scaleX(0)}\n}";
+const PRELOADER_CSS = "#st-pre{--ink:#050505;position:fixed;inset:0;z-index:2147483647;overflow:hidden;\n  background:radial-gradient(circle at 50% 42%,#fafafa 0,#e9e9e9 45%,#dcdcdc 100%);\n  display:none;flex-direction:column;align-items:center;justify-content:center;gap:clamp(28px,5vh,44px);\n  font:500 11px/1 system-ui,-apple-system,\"Segoe UI\",sans-serif;color:var(--ink);\n  animation:st-failsafe 0s 4s forwards}\nhtml.st-pre-show #st-pre{display:flex}\n#st-pre .st-stage{position:relative}\n#st-pre .st-guides{position:absolute;left:50%;top:50%;width:250%;height:250%;transform:translate(-50%,-50%);\n  stroke:rgba(0,0,0,.16);stroke-width:1;\n  -webkit-mask:radial-gradient(closest-side,#000 40%,transparent);mask:radial-gradient(closest-side,#000 40%,transparent)}\n#st-pre .st-guides *{vector-effect:non-scaling-stroke;opacity:0;animation:st-in 1.2s ease forwards}\n#st-pre .st-ui{width:clamp(120px,22vmin,200px)}\n#st-pre .st-mark,#st-pre .st-word,#st-pre .st-ui,#st-pre .st-guides{transition:opacity .35s}\n#st-pre.st-out .st-word,#st-pre.st-out .st-ui,#st-pre.st-out .st-guides{opacity:0}\n#st-pre.st-out{pointer-events:none}\n#st-pre svg{display:block;overflow:visible;fill:none}\n#st-pre .st-mark{position:relative;width:clamp(170px,32vmin,290px);height:auto;transition:none;animation:st-rise 1.4s cubic-bezier(.16,1,.3,1) both}\n#st-pre .st-word{width:clamp(190px,40vmin,340px);height:auto;stroke:var(--ink);stroke-width:14;stroke-linejoin:round}\n#st-pre .st-draw{stroke-dasharray:1;stroke-dashoffset:1;animation:st-draw 1.1s cubic-bezier(.65,0,.35,1) forwards}\n#st-pre .st-l{stroke-dasharray:1 2;stroke-dashoffset:1.01;animation:st-draw .55s ease-out calc(.8s + var(--i)*.07s) forwards}\n#st-pre .st-ln{stroke-dasharray:1 2;stroke-dashoffset:1.01;animation:st-draw .9s cubic-bezier(.65,0,.35,1) forwards}\n#st-pre .st-wedge{opacity:0;animation:st-in .7s .9s ease forwards}\n#st-pre .st-fold{transform-origin:72px 297px;transform:scale(0);animation:st-pop .8s .6s cubic-bezier(.2,.8,.2,1) forwards}\n#st-pre .st-tab{opacity:0;animation:st-tab 2.4s 1.4s cubic-bezier(.7,0,.3,1) infinite}\n#st-pre .st-bar{height:1px;background:rgba(0,0,0,.14);overflow:hidden}\n#st-pre .st-bar i{display:block;height:100%;background:var(--ink);transform-origin:left;transform:scaleX(0)}\n#st-pre .st-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}\n@keyframes st-in{to{opacity:1}}\n@keyframes st-rise{from{transform:scale(.9);opacity:0}to{transform:none;opacity:1}}\n@keyframes st-draw{to{stroke-dashoffset:0}}\n@keyframes st-pop{to{transform:scale(1)}}\n@keyframes st-tab{0%{opacity:1;transform:translate(-170px,100px)}22%,72%{opacity:1;transform:none}94%,100%{opacity:1;transform:translate(-170px,100px)}}\n@keyframes st-failsafe{to{visibility:hidden}}\n@media (prefers-reduced-motion:reduce){\n  #st-pre{transition:opacity .4s}\n  #st-pre.st-out{opacity:0}\n  #st-pre *{animation:none!important;stroke-dasharray:none!important;clip-path:none!important;transform:none;opacity:1!important}\n  #st-pre .st-bar i{transform:scaleX(0)}\n}";
+
+const PRELOADER_GATE =
+  "(function(){var k='st-preloader-v2';try{if(window.sessionStorage.getItem(k))return;window.sessionStorage.setItem(k,'1');document.documentElement.classList.add('st-pre-show');}catch(e){document.documentElement.classList.add('st-pre-show');}})();";
 
 function runPreloader() {
   if (typeof window === "undefined") return;
   const MIN_MS = 900;
   const MAX_MS = 2800;
-  const SEEN_KEY = "st-preloader-v2";
 
   const node = document.getElementById("st-pre") as HTMLDivElement | null;
   if (!node || node.dataset["ran"] === "1") return;
 
-  let seen = false;
-  try {
-    seen = window.sessionStorage.getItem(SEEN_KEY) === "1";
-  } catch {
-    // Storage unavailable: show once for this page load.
-  }
-  if (seen) {
+  // Gate runs in a head script so the preloader is visible before app paint.
+  // If the gate didn't enable it, this is a refresh/SAME session or SPA route render.
+  if (!document.documentElement.classList.contains("st-pre-show")) {
     node.remove();
     return;
-  }
-  try {
-    window.sessionStorage.setItem(SEEN_KEY, "1");
-  } catch {
-    // ignore
   }
 
   const el = node;
@@ -51,6 +44,7 @@ function runPreloader() {
   function cleanup() {
     root.style.overflow = oldOverflow;
     window.removeEventListener("load", onLoad);
+    document.documentElement.classList.remove("st-pre-show");
     if (el?.parentNode) el.remove();
   }
 
@@ -149,6 +143,7 @@ export function Preloader(): ReactNode {
   return (
     <>
       <style dangerouslySetInnerHTML={{ __html: PRELOADER_CSS }} />
+      <script dangerouslySetInnerHTML={{ __html: PRELOADER_GATE }} />
       <div id="st-pre" role="status" aria-live="polite">
         <span className="st-sr">Loading Swutch Tab</span>
         <div className="st-stage">
